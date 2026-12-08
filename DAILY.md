@@ -34,3 +34,8 @@
 GitHub Pages 는 GitHub Actions(`.github/workflows/pages.yml`)로 게시한다. 푸시하면 워크플로가 페이지를 빌드해 올린다.
 7. 푸시 2~3분 뒤 `curl -s "https://shinhyuk.github.io/UNSE/?t=$(date +%s)" | grep -o 'data-date="[0-9-]*"' | head -1` 로 사이트에 오늘 날짜가 떴는지 확인한다.
    안 떴으면 GitHub Actions 실행 기록과 로그를 보고 원인을 고친 뒤 다시 푸시한다.
+
+## 참고: 시간 축 · 다시 뽑기
+- 시간 축은 timeline 의 time 문자열("오전 7–9시", "오전 11–오후 1시", "밤 9–11시" 형식)을 파싱해서 그린다. 이 형식을 꼭 지킬 것.
+- '내 상황으로 다시 뽑기'는 아티팩트(site/unse.html)의 최신 날짜에만 붙는다. 결과는 아티팩트 db 의 `custom/{날짜}-{yeongji|shinhyuk}` 에 저장된다.
+- 매일 게시할 때 capabilities 는 생략한다(기존 선언 sample·db·user 가 유지됨).

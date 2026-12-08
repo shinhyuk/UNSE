@@ -15,6 +15,36 @@ const BRANCH_EL = { 子: '水', 丑: '土', 寅: '木', 卯: '木', 辰: '土', 
 const glyph = (ch) => `<span class="g ${EL_CLASS[STEM_EL[ch] ?? BRANCH_EL[ch]]}">${ch}</span>`;
 const SCORE_LABELS = [['total', '총운'], ['love', '부부 사이'], ['money', '돈'], ['work', '회사 일'], ['health', '건강']];
 const TONE = { good: '좋음', care: '주의', neutral: '보통' };
+const ARTIFACT_URL = 'https://claude.ai/artifact/FGU9uNogwy9KcggftQx4uu';
+
+// "오전 11–오후 1시" · "오후 1–3시" · "밤 9–11시" · "09–11시" → [시작, 끝] (24시간)
+const PM = new Set(['오후', '저녁', '밤']);
+function parseRange(str) {
+  const m = String(str).match(/(?:(오전|오후|저녁|밤|새벽)\s*)?(\d{1,2})\s*[–~-]\s*(?:(오전|오후|저녁|밤|새벽)\s*)?(\d{1,2})\s*시/);
+  if (!m) return null;
+  const conv = (p, h) => (PM.has(p) && h < 12 ? h + 12 : h);
+  const s0 = conv(m[1] ?? m[3], +m[2]);
+  let e = conv(m[3] ?? m[1], +m[4]);
+  if (e <= s0) e += 12;
+  return [s0, e];
+}
+const AX = [7, 23];
+const pct = (h) => +(((Math.min(Math.max(h, AX[0]), AX[1]) - AX[0]) / (AX[1] - AX[0])) * 100).toFixed(3);
+const axisTicks = () => {
+  const t = [];
+  for (let h = AX[0]; h <= AX[1]; h += 2) t.push(`<span style="left:${pct(h)}%">${h === 13 ? '오후 1' : h > 12 ? h - 12 : h}</span>`);
+  return `<div class="ax-row ax-scale" aria-hidden="true"><span class="ax-label"></span><div class="ax-ticks">${t.join('')}</div></div>`;
+};
+function axisRow(label, timeline) {
+  const segs = timeline.map((x) => {
+    const r = parseRange(x.time);
+    if (!r) return '';
+    return `<span class="ax-seg tone-${esc(x.tone)}" style="left:${pct(r[0])}%;width:${pct(r[1]) - pct(r[0])}%" title="${esc(`${x.time} · ${TONE[x.tone] ?? ''} · ${x.note}`)}"><b>${TONE[x.tone] ?? ''}</b></span>`;
+  }).join('');
+  return `<div class="ax-row"><span class="ax-label">${esc(label)}</span><div class="ax-track">${segs}<i class="ax-now" hidden></i></div></div>`;
+}
+const axisLegend = '<p class="ax-legend"><span class="tone-good"><i></i>좋음</span><span class="tone-neutral"><i></i>보통</span><span class="tone-care"><i></i>주의</span><span class="ax-now-key"><i></i>지금</span><span class="muted">숫자는 시(오전 7시 → 밤 11시)</span></p>';
+const axis = (rows) => `<div class="axis" role="img" aria-label="시간대별 운세 흐름">${rows.join('')}${axisTicks()}</div>`;
 
 const profile = read('data/profile.json');
 const people = read('data/people.json');
@@ -71,7 +101,7 @@ function hoursTable(hours) {
 const sections = (list) => list.map((s) => `<section class="block"><h3>${esc(s.title)}</h3>${paras(s.body)}${
   s.examples?.length ? `<div class="examples"><span>예를 들면</span><ul>${s.examples.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</section>`).join('');
 
-function personPanel(id, facts, reading, hidden) {
+function personPanel(id, facts, reading, hidden, latest) {
   const f = facts.people[id], r = reading.people[id], pf = profile.people[id], p = people[id];
   const t = f.today, b = p.birth;
   const birth = `${b.year}.${String(b.month).padStart(2, '0')}.${String(b.day).padStart(2, '0')} ${b.hour === null ? '시각 미상' : `${String(b.hour).padStart(2, '0')}:${String(b.minute).padStart(2, '0')}`}`;
@@ -87,12 +117,13 @@ function personPanel(id, facts, reading, hidden) {
   <section class="block"><h3>오늘의 점수</h3><div class="scores">${SCORE_LABELS.map(([k, l]) => scoreRow(l, r.scores[k], r.scoreNotes?.[k])).join('')}</div></section>
   <section class="block"><h3>오늘 한눈에</h3><ul class="plain points">${(r.points ?? []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 </div>
+<section class="block"><h3>시간대별 흐름</h3>
+  ${axis([axisRow(p.name, r.timeline)])}
+  <ul class="timeline">${r.timeline.map((x) => `<li class="tone-${x.tone}"><span class="tl-time">${esc(x.time)}</span><span class="tl-note"><b>${TONE[x.tone]}</b> ${esc(x.note)}</span></li>`).join('')}</ul>
+</section>
+${latest ? `<!--REGEN:${id}-->` : ''}
 ${todoLists(r)}
 ${sections(r.sections)}
-<section class="block"><h3>시간대별 흐름</h3>
-  <ul class="timeline">${r.timeline.map((x) => `<li class="tone-${x.tone}"><span class="tl-time">${esc(x.time)}</span><span class="tl-note"><b>${TONE[x.tone]}</b> ${esc(x.note)}</span></li>`).join('')}</ul>
-  
-</section>
 <div class="grid2">
   <section class="block"><h3>오늘 운을 돕는 것</h3><dl class="lucky">${lucky.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>
   <section class="block caution"><h3>한 가지만 조심</h3><p>${esc(r.caution)}</p></section>
@@ -144,33 +175,63 @@ function dayView(date, i) {
 <p class="headline">${esc(reading.headline)}</p>
 ${reading.weather ? `<p class="weather">${esc(reading.weather)}</p>` : ''}
 <p class="daynote">${esc(reading.dayNote)}</p>
+<section class="block day-axis"><h3>오늘 두 사람의 시간 축</h3>
+  ${axis([axisRow(people.yeongji.name, reading.people.yeongji.timeline), axisRow(people.shinhyuk.name, reading.people.shinhyuk.timeline)])}
+  ${axisLegend}
+</section>
 <nav class="tabs" role="tablist" aria-label="누구의 운세">
   <button role="tab" data-tab="yeongji" aria-selected="true">영지</button>
   <button role="tab" data-tab="shinhyuk" aria-selected="false">신혁</button>
   <button role="tab" data-tab="couple" aria-selected="false">부부</button>
 </nav>
-${personPanel('yeongji', facts, reading, false)}
-${personPanel('shinhyuk', facts, reading, true)}
+${personPanel('yeongji', facts, reading, false, !i)}
+${personPanel('shinhyuk', facts, reading, true, !i)}
 ${couplePanel(facts, reading)}
 </article>`;
+}
+
+function regenBlock(id) {
+  const nm = people[id].name;
+  return `<section class="block regen" data-who="${id}" hidden>
+  <h3>내 상황 넣고 다시 뽑기</h3>
+  <p class="regen-help">${esc(nm)}의 오늘 할 일, 약속, 고민을 적으면 오늘 운세에 맞춰 시간표랑 조언을 새로 짜 줘.</p>
+  <textarea rows="4" maxlength="1200" aria-label="${esc(nm)}의 오늘 할 일과 상황" placeholder="예) 10시 팀 회의 발표, 오후 3시까지 보고서 마감, 저녁엔 친구 생일 약속. 요즘 팀장님이랑 좀 껄끄러움."></textarea>
+  <div class="regen-actions"><button type="button" class="btn regen-go">내 상황으로 다시 뽑기</button><span class="regen-status" role="status" aria-live="polite"></span></div>
+  <p class="regen-privacy">적은 내용과 결과는 저장돼서 이 페이지를 여는 사람(영지·신혁)에게 같이 보여.</p>
+  <div class="regen-out" hidden></div>
+</section>`;
+}
+const regenNote = `<p class="regen-note">✻ 오늘 할 일을 넣고 다시 뽑는 기능은 <a href="${ARTIFACT_URL}">Claude 페이지</a>에서 돼.</p>`;
+function regenData() {
+  const date = dates[0], facts = read(`data/facts/${date}.json`), reading = read(`data/readings/${date}.json`);
+  const ctx = fs.existsSync(path.join(ROOT, 'data/context.md')) ? fs.readFileSync(path.join(ROOT, 'data/context.md'), 'utf8').slice(0, 1500) : '';
+  const one = (id) => {
+    const r = reading.people[id], p = people[id];
+    return { name: p.name, fullName: p.fullName, oneLine: profile.people[id].oneLine, summary: r.summary, keywords: r.keywords,
+      scores: r.scores, timeline: r.timeline.map((x) => ({ ...x, range: parseRange(x.time) })), dos: r.dos, donts: r.donts, caution: r.caution, lucky: r.lucky };
+  };
+  return { date, weekday: facts.weekday, headline: reading.headline, dayNote: reading.dayNote, couple: reading.couple?.summary, context: ctx,
+    people: { yeongji: one('yeongji'), shinhyuk: one('shinhyuk') } };
 }
 
 const template = fs.readFileSync(path.join(ROOT, 'scripts/template.html'), 'utf8');
 const dateNav = dates.length > 1
   ? `<nav class="dates" aria-label="지난 운세">${dates.map((d, i) => `<button data-date="${d}" aria-pressed="${i === 0}">${+d.slice(5, 7)}.${d.slice(8)}</button>`).join('')}</nav>` : '';
-const body = template
+const fill = (withRegen) => template
   .replace('{{LATEST}}', dates[0])
   .replace('{{DATENAV}}', dateNav)
-  .replace('{{DAYS}}', () => dates.map(dayView).join('\n'))
+  .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : regenNote))
+  .replace('{{REGENDATA}}', () => withRegen ? `<script type="application/json" id="regen-data">${JSON.stringify(regenData()).replace(/</g, '\\u003c')}</script>` : '')
   .replace('{{NOTES}}', profile.notes.map((n) => `<li>${esc(n)}</li>`).join(''));
 
-// 1) 아티팩트용
+// 1) 아티팩트용 (다시 뽑기 기능 포함)
+const body = fill(true);
 fs.mkdirSync(path.join(ROOT, 'site'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'site/unse.html'), body);
 
-// 2) GitHub Pages 용 (docs/index.html)
+// 2) GitHub Pages 용 (docs/index.html) — 다시 뽑기는 Claude 페이지 안내만
 const head = '<!doctype html>\n<html lang="ko">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="robots" content="noindex, nofollow">\n<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n';
 fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'docs/index.html'), head + body + '</html>\n');
+fs.writeFileSync(path.join(ROOT, 'docs/index.html'), head + fill(false) + '</html>\n');
 fs.writeFileSync(path.join(ROOT, 'docs/.nojekyll'), '');
 console.log(`site/unse.html, docs/index.html ← ${dates.join(', ')} (${(body.length / 1024).toFixed(0)} KB)`);
