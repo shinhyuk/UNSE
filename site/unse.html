@@ -1172,7 +1172,18 @@ footer ul { margin: 0; padding-left: 1.2em }
   }
   document.addEventListener('click', function (e) {
     var tab = e.target.closest('.tabs button'), date = e.target.closest('.dates button');
-    if (tab) { showTab(tab.dataset.tab); store.set('unse-tab', tab.dataset.tab) }
+    if (tab) {
+      showTab(tab.dataset.tab); store.set('unse-tab', tab.dataset.tab);
+      // 탭을 바꾸면 새 탭의 맨 위(탭 줄 바로 아래)로 올려 준다
+      var nav = tab.closest('.tabs'), panel = nav && nav.parentElement.querySelector('.panel:not([hidden])');
+      if (panel) {
+        var y = panel.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 4;
+        if (window.scrollY > y) {
+          var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: Math.max(0, y), behavior: still ? 'auto' : 'smooth' });
+        }
+      }
+    }
     if (date) showDate(date.dataset.date);
   });
   var saved = store.get('unse-tab');
