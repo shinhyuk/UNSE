@@ -11,7 +11,6 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const paras = (s) => String(s ?? '').split(/\n\n+/).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
 const TONE = { good: '좋음', care: '주의', neutral: '보통' };
 const SCORE_LABELS = [['love', '부부 사이'], ['money', '돈'], ['work', '회사 일'], ['health', '건강']];
-const ARTIFACT_URL = 'https://claude.ai/artifact/FGU9uNogwy9KcggftQx4uu';
 const IDS = ['yeongji', 'shinhyuk'];
 // 매일 같은 말이 되기 쉬운 옛 꼭지는 화면에서 뺀다 (예전 날짜 글 호환)
 const DROP = new Set(['오늘 하루의 큰 그림', '이번 달과 올해', '이름으로 본 오늘', '아기 계획']);
@@ -190,7 +189,6 @@ function regenBlock(id) {
   <div class="regen-out" hidden></div>
 </section>`;
 }
-const regenNote = `<p class="regen-note">내 일정을 넣고 다시 뽑는 기능은 <a href="${ARTIFACT_URL}">Claude 페이지</a>에서 돼.</p>`;
 function regenData() {
   const date = dates[0], f = dailyFacts(date, people), r = read(`data/readings/${date}.json`);
   const ctx = fs.existsSync(path.join(ROOT, 'data/context.md')) ? fs.readFileSync(path.join(ROOT, 'data/context.md'), 'utf8').slice(0, 1500) : '';
@@ -211,7 +209,7 @@ const template = fs.readFileSync(path.join(ROOT, 'scripts/template.html'), 'utf8
 const dateNav = `<nav class="dates scroll" aria-label="날짜">${dates.map((d, i) => `<button type="button" data-date="${d}" aria-pressed="${i === 0}">${+d.slice(5, 7)}.${+d.slice(8)}${i === 0 ? ' <small>오늘</small>' : ''}</button>`).join('')}</nav>`;
 const fill = (withRegen) => template
   .replace('{{DATENAV}}', dateNav)
-  .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : regenNote))
+  .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : ''))
   .replace('{{REGENDATA}}', () => withRegen ? `<script type="application/json" id="regen-data">${JSON.stringify(regenData()).replace(/</g, '\\u003c')}</script>` : '')
   .replace('{{NOTES}}', profile.notes.map((n) => `<li>${esc(n)}</li>`).join(''));
 
