@@ -1,417 +1,422 @@
 <title>영지와 신혁의 운세</title>
+<meta name="claude:search" content="김영지·전신혁 부부의 하루 운세를 매일 아침 새로 쓰는 페이지. 맨 위 진한 갈색 띠에 오늘의 별명, 세 사람 점수 타일, 두 사람의 시간대별 막대그래프가 있고, 아래 탭에서 영지·신혁·부부별 점수, 시간표, 할 일과 참을 일, 회사·돈·부부·건강 카드를 본다. 사주 풀이, 오늘의 운세, 데일리 호로스코프 같은 페이지.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* 레이아웃: 터미널 세션처럼 한 줄 폭의 단일 칼럼. 프롬프트 줄 → 날짜와 일진 → 탭 → 풀이 블록. */
+/* 진한 갈색 띠(오늘 한눈에) → 밝은 바탕(탭과 카드). 숫자·시간은 터미널 글꼴. */
 :root {
-  --bg: #e8dbc4; --surface: #f1e6d3; --ink: #2d1e13; --muted: #6a5441; --line: #cbb696;
-  --accent: #a94f2a; --accent-soft: #e2c9a8; --track: #d9c7a9;
-  --wood: #55702f; --fire: #ad3b26; --earth: #8f6218; --metal: #6f675c; --water: #2b4f66;
-  --good: #55702f; --care: #ad3b26;
-  --mono: 'JetBrains Mono', 'Nanum Gothic Coding', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --hanja: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+  --hero: #2b1a10; --hero2: #3a2416; --hero-ink: #f7ebdc; --hero-muted: #cdb59b; --hero-line: #57392a;
+  --bg: #f5eee4; --card: #fffaf3; --ink: #2b1a10; --muted: #75604c; --line: #e4d5c1; --soft: #efe3d2;
+  --gold: #e9a62a; --gold-ink: #8e5c00; --brick: #d24a2c; --brick-ink: #ad3417; --taupe: #8b7461; --taupe-hero: #7b6150;
+  --sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #1b130e; --surface: #251a13; --ink: #ead9bf; --muted: #a68d73; --line: #45342a;
-  --accent: #e08a5f; --accent-soft: #3a281d; --track: #33251b;
-  --wood: #a3bd72; --fire: #ea7a60; --earth: #d6a551; --metal: #cdc4b5; --water: #86b0ca;
-  --good: #a3bd72; --care: #ea7a60; color-scheme: dark } }
+  --hero: #22150d; --hero2: #2e1d12; --hero-line: #4a3122;
+  --bg: #17100b; --card: #221811; --ink: #f2e5d4; --muted: #b59d85; --line: #3b2a1e; --soft: #2c1f16;
+  --gold-ink: #f2b84b; --brick-ink: #f0805f; --taupe: #a08a76; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #1b130e; --surface: #251a13; --ink: #ead9bf; --muted: #a68d73; --line: #45342a;
-  --accent: #e08a5f; --accent-soft: #3a281d; --track: #33251b;
-  --wood: #a3bd72; --fire: #ea7a60; --earth: #d6a551; --metal: #cdc4b5; --water: #86b0ca;
-  --good: #a3bd72; --care: #ea7a60; color-scheme: dark }
+  --hero: #22150d; --hero2: #2e1d12; --hero-line: #4a3122;
+  --bg: #17100b; --card: #221811; --ink: #f2e5d4; --muted: #b59d85; --line: #3b2a1e; --soft: #2c1f16;
+  --gold-ink: #f2b84b; --brick-ink: #f0805f; --taupe: #a08a76; color-scheme: dark }
 
-* { box-sizing: border-box }
-body { background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 16px; line-height: 1.9; word-break: keep-all; overflow-wrap: anywhere }
-.wrap { max-width: 780px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px }
-p { margin: 0 } h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 72px }
+body { background: var(--bg); color: var(--ink); font: 16.5px/1.7 var(--sans); word-break: keep-all; overflow-wrap: break-word; overflow-x: clip }
+p, h1, h2, h3, h4, ul, ol, dl, dd, figure { margin: 0 }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-.muted { color: var(--muted) }
-
-.cmd { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline }
-.prompt { color: var(--accent); font-weight: 700 }
-.cmd b { color: var(--ink); font-weight: 500 }
-.spark { color: var(--accent) }
-
-.dates { display: flex; flex-wrap: wrap; gap: 6px }
-.dates button { padding: 2px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 13px }
-.dates button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
-
-.day { display: flex; flex-direction: column; gap: 18px }
-.dateline { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 18px }
-.dateline h1 { font-size: 24px; letter-spacing: -0.02em; line-height: 1.3 }
-.dateline h1 span { color: var(--muted); font-size: 15px; font-weight: 400 }
-.chips { display: flex; flex-wrap: wrap; gap: 6px }
-.chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px }
-.chip small { color: var(--muted); font-size: 12px }
-.chip .g { font-size: 19px }
-.chip.term { font-weight: 700 }
-.g { font-family: var(--hanja); font-weight: 700; line-height: 1 }
-.wood { color: var(--wood) } .fire { color: var(--fire) } .earth { color: var(--earth) } .metal { color: var(--metal) } .water { color: var(--water) }
-.g.unknown { color: var(--line) }
-
-.headline { font-size: 18px; font-weight: 700; line-height: 1.6; text-wrap: balance }
-.headline::before { content: '✻ '; color: var(--accent) }
-.daynote { color: var(--muted); max-width: 62ch }
-
-.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 5 }
-.tabs button { padding: 10px 18px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px }
-.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent) }
-.tabs button[aria-selected="true"]::before { content: '❯ '; color: var(--accent) }
-
-.panel { display: flex; flex-direction: column; gap: 28px }
-.who { display: flex; flex-direction: column; gap: 4px }
-.who-name { display: flex; align-items: center; gap: 14px }
-.hanja { font-family: var(--hanja); font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1.1 }
-.who-name strong { display: block; font-size: 17px }
-.who-name small { color: var(--muted); font-size: 12.5px }
-.who-meta { color: var(--muted); font-size: 13px }
-.lede { font-size: 17px; max-width: 62ch }
-.lede.small { font-size: 15.5px; color: var(--muted) }
-.keywords { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px }
-.keywords li { padding: 1px 10px; background: var(--accent-soft); border-radius: 4px; font-size: 13px }
-.keywords li::before { content: '#'; color: var(--accent) }
-
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px }
-.grid2 > * { min-width: 0 }
-.block { display: flex; flex-direction: column; gap: 8px; min-width: 0 }
-.block h3 { font-size: 16px; color: var(--accent); letter-spacing: 0.02em }
-.block h3::before { content: '## '; opacity: .6 }
-.block p { max-width: 62ch }
-.block p + p { margin-top: 12px }
-.caution { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px }
-
-.scores, .elements { display: flex; flex-direction: column; gap: 6px }
-.score, .el { display: grid; grid-template-columns: 6em 1fr 2.5em; gap: 10px; align-items: center }
-.el { grid-template-columns: 3em 1fr 2.5em }
-.score-k { font-size: 14px }
-.score-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700 }
-.bar { height: 10px; background: var(--track); border-radius: 2px; overflow: hidden; display: block }
-.bar i { display: block; height: 100%; background: var(--accent); background-image: repeating-linear-gradient(90deg, transparent 0 6px, var(--track) 6px 8px) }
-.el-k { font-weight: 700 }
-.el-bar i { background-color: currentColor }
-
-.today-god { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px }
-.today-god .g { font-size: 24px }
-.today-god span:last-child { font-weight: 700 }
-.rel, .plain, .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px }
-.rel li { display: grid; grid-template-columns: 4.6em 1fr; gap: 8px; font-size: 13px; align-items: baseline }
-.rel em { font-style: normal; color: var(--muted) }
-.tag { text-align: center; font-size: 12px; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; color: var(--muted) }
-.t-충, .t-형, .t-천간충, .t-자형, .t-해, .t-원진, .t-파, .t-공망 { color: var(--care); border-color: currentColor }
-.t-육합, .t-반합, .t-천간합, .t-신살 { color: var(--good); border-color: currentColor }
-.t-복음 { color: var(--accent); border-color: currentColor }
-.plain li { font-size: 14px; padding-left: 1.2em; text-indent: -1.2em }
-.plain li::before { content: '· '; color: var(--accent) }
-
-.timeline li { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--line) }
-.tl-time { font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 700 }
-.points li { font-size: 15px }
-.tl-pillar .g { font-size: 17px }
-.tl-note b { font-size: 12px; margin-right: 4px }
-.tone-good b { color: var(--good) } .tone-care b { color: var(--care) } .tone-neutral b { color: var(--muted) }
-
-.lucky { margin: 0; display: flex; flex-direction: column; gap: 4px }
-.lucky div { display: grid; grid-template-columns: 6em 1fr; gap: 10px }
-.lucky dt { color: var(--muted); font-size: 13px } .lucky dd { margin: 0 }
-
-details { border-top: 1px dashed var(--line); padding-top: 8px }
-details > summary { cursor: pointer; color: var(--muted); font-size: 14px; padding: 4px 0 }
-details[open] > summary { color: var(--ink); margin-bottom: 10px }
-details > .block + .block { margin-top: 18px }
-
-.natal { display: flex; flex-direction: column; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 16px; margin-top: 8px }
-.natal h2 { font-size: 15px }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.band { padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)) }
+.in { max-width: 1040px; margin: 0 auto }
 .scroll { overflow-x: auto }
-table { border-collapse: collapse; width: 100%; font-size: 13px }
-.pillars { table-layout: fixed; min-width: 300px; text-align: center }
-.pillars th { font-weight: 400; color: var(--muted); padding: 4px }
-.pillars tbody th { width: 4.5em; text-align: left; font-size: 12px }
-.pillars td { padding: 4px; border-left: 1px solid var(--line) }
-.pillars .big .g { font-size: 38px; line-height: 1.25 }
-.pillars thead th { border-bottom: 1px solid var(--line) }
-.hours { min-width: 560px }
-.hours th { text-align: left; color: var(--muted); font-weight: 400; border-bottom: 1px solid var(--line); padding: 4px 8px 4px 0 }
-.hours td { padding: 5px 8px 5px 0; border-bottom: 1px dashed var(--line); vertical-align: baseline; white-space: nowrap }
-.hours td.marks { white-space: normal; color: var(--muted); font-size: 12px; min-width: 14em }
-.hours .g { font-size: 16px }
+.fine { font-size: 13.5px; color: var(--muted); line-height: 1.6 }
 
-.weather { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; max-width: 62ch }
-.score-wrap { display: flex; flex-direction: column; gap: 0 }
-.score-note { font-size: 13.5px; color: var(--muted); padding-left: calc(6em + 10px) }
-.todo .block { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px }
-.check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px }
-.check li { padding-left: 1.6em; text-indent: -1.6em }
-.do .check li::before { content: '✓ '; color: var(--good); font-weight: 700 }
-.dont .check li::before { content: '✕ '; color: var(--care); font-weight: 700 }
-.do h3 { color: var(--good) } .dont h3 { color: var(--care) }
-.examples { border-left: 3px solid var(--accent-soft); padding: 4px 0 4px 14px; margin-top: 6px; max-width: 62ch }
-.examples > span { font-size: 13px; font-weight: 700; color: var(--accent) }
-.examples ul { margin: 4px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px }
-.examples li::marker { color: var(--accent) }
+/* 맨 위: 제목과 날짜 */
+.top { background: var(--hero); color: var(--hero-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 4px }
+.top .in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px }
+.brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em }
+.brand span { color: var(--gold); margin-right: 6px }
+.dates { display: flex; gap: 6px; padding-bottom: 2px }
+.dates button { flex: none; font-family: var(--mono); font-size: 13.5px; padding: 6px 11px; min-height: 36px; border-radius: 999px; color: var(--hero-muted); border: 1px solid var(--hero-line) }
+.dates button small { font-family: var(--sans); font-size: 11.5px }
+.dates button[aria-pressed="true"] { background: var(--hero-ink); color: var(--hero); border-color: var(--hero-ink); font-weight: 700 }
 
-/* 시간 축: 오전 7시 → 밤 11시를 한 줄 트랙으로. 칸 색이 그 시간의 결. */
-.axis { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 6px; padding-top: 16px }
-.ax-row { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; align-items: center }
-.ax-label { font-size: 13px; font-weight: 700 }
-.ax-track { position: relative; height: 30px; background: var(--track); border-radius: 5px }
-.ax-seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--bg); overflow: hidden; color: var(--bg); font-size: 12px; white-space: nowrap }
-.ax-seg:first-child { border-radius: 5px 0 0 5px } .ax-seg:last-of-type { border-radius: 0 5px 5px 0 }
-.ax-seg b { color: inherit !important; font-weight: 700; margin: 0; overflow: hidden; text-overflow: ellipsis; padding: 0 3px }
-.ax-seg.tone-good { background: var(--good) } .ax-seg.tone-care { background: var(--care) }
-.ax-seg.tone-neutral { background: var(--accent-soft); color: var(--muted) }
-.ax-now { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; box-shadow: 0 0 0 2px var(--bg) }
-.ax-now::after { content: '지금'; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--ink); background: var(--bg); padding: 0 3px; line-height: 1.4; white-space: nowrap }
-.ax-row + .ax-row:not(.ax-scale) .ax-now::after { display: none }
-.ax-scale .ax-ticks { position: relative; height: 18px; margin-top: -2px }
-.ax-ticks span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--muted); line-height: 18px; white-space: nowrap }
-.ax-ticks span:first-child { transform: none } .ax-ticks span:last-child { transform: translateX(-100%) }
-.ax-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted) }
-.ax-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 4px; vertical-align: -1px }
-.ax-legend .tone-good i { background: var(--good) } .ax-legend .tone-care i { background: var(--care) } .ax-legend .tone-neutral i { background: var(--accent-soft); border: 1px solid var(--line) }
-.ax-now-key i { background: var(--ink); width: 3px }
-.day-axis { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px }
-.day-axis .axis { margin-top: 12px }
-.ax-plan .ax-seg { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-right-width: 1px; font-weight: 500 }
-.ax-plan .ax-seg.tone-good { background: var(--good); color: var(--bg) } .ax-plan .ax-seg.tone-care { background: var(--care); color: var(--bg) }
-.ax-plan .ax-seg b { font-weight: 500 }
+/* 오늘 한눈에 */
+.hero { background: var(--hero); color: var(--hero-ink); padding-block: 22px 40px }
+.hero .in { display: flex; flex-direction: column; gap: 18px }
+.dl { font-size: 15px; font-weight: 500; color: var(--hero-muted) }
+.dl span { margin-left: 6px; font-weight: 400; opacity: .85 }
+.hero h1 { font-size: clamp(30px, 5.4vw, 50px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-top: -8px }
+.hero h1.long { font-size: clamp(22px, 3.4vw, 30px); letter-spacing: -0.02em; line-height: 1.35 }
+.sub { font-size: clamp(16.5px, 2vw, 19px); color: var(--hero-muted); max-width: 46em; margin-top: -6px }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.tile { text-align: left; background: var(--hero2); border: 1px solid var(--hero-line); border-radius: 14px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px; min-height: 44px; transition: border-color .15s }
+.tile:hover { border-color: var(--gold) }
+.tile .tn { font-size: 14px; color: var(--hero-muted); font-weight: 500 }
+.tile strong { font-family: var(--mono); font-size: clamp(32px, 5vw, 44px); line-height: 1.05; color: var(--gold); font-weight: 700 }
+.tile .tk { font-size: 13.5px; line-height: 1.4; color: var(--hero-ink) }
 
-/* 내 상황으로 다시 뽑기 */
-.regen { background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px }
-.regen h3 { color: var(--accent) }
-.regen-help, .regen-privacy, .regen-note { font-size: 13.5px; color: var(--muted) }
-.regen-privacy { font-size: 12px }
-.regen.readonly textarea, .regen.readonly .regen-actions, .regen.readonly .regen-help { display: none }
-.regen-note a { color: var(--accent) }
-.regen textarea { width: 100%; font: inherit; font-size: 15px; line-height: 1.6; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; resize: vertical; min-height: 6.5em }
+.chart { background: var(--hero2); border: 1px solid var(--hero-line); border-radius: 16px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px }
+.chart figcaption { font-weight: 700; font-size: 15px }
+.chart figcaption span { font-weight: 400; color: var(--hero-muted); font-size: 13px; margin-left: 8px }
+.cplot { position: relative; display: flex; flex-direction: column; gap: 10px; --lab: 2.8em; margin-top: 12px }
+.crow { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); gap: 8px; align-items: end }
+.cname { font-weight: 700; font-size: 14px; padding-bottom: 4px }
+.cbars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; height: 92px; align-items: end; border-bottom: 1px solid var(--hero-line) }
+.cb { position: relative; height: var(--h); border-radius: 6px 6px 2px 2px; background: var(--taupe-hero); display: flex; justify-content: center }
+.cb b { position: absolute; top: -19px; font: 700 12px/1 var(--mono); color: var(--hero-muted) }
+.cb.t-good { background: var(--gold) } .cb.t-good b { color: var(--gold) }
+.cb.t-care { background: var(--brick) } .cb.t-care b { color: #ff9a80 }
+.cx { margin-top: -8px }
+.cticks { position: relative; height: 18px }
+.cticks span { position: absolute; transform: translateX(-50%); font: 500 11.5px/18px var(--mono); color: var(--hero-muted); white-space: nowrap }
+.cticks span:first-child { transform: none } .cticks span:last-child { transform: translateX(-100%) }
+.ax-now { position: absolute; top: -6px; bottom: 16px; width: 2px; margin-left: -1px; background: var(--hero-ink); border-radius: 2px; pointer-events: none }
+.cplot .ax-now { left: calc(var(--lab) + 8px + (100% - var(--lab) - 8px) * var(--x, 0)) }
+.ax-now::after { content: '지금'; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; background: var(--hero-ink); color: var(--hero); padding: 0 5px; border-radius: 4px; line-height: 1.5; white-space: nowrap }
+.bw { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--hero-muted) }
+.bw li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline }
+.bw b { color: var(--hero-ink); min-width: 2.6em }
+.bw span { font-size: 12px; font-weight: 700; padding: 0 7px; border-radius: 999px; line-height: 1.7 }
+.k-good { background: var(--gold); color: var(--hero) } .k-care { background: var(--brick); color: #fff; margin-left: 4px }
+.note { font-size: 16px; color: var(--hero-muted); max-width: 48em }
+
+/* 탭과 카드 */
+.main { padding-block: 0 48px }
+.main .in { display: flex; flex-direction: column; gap: 16px }
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 12px 0 10px; border-bottom: 1px solid var(--line) }
+body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 6 }
+.tabs button { min-height: 46px; border-radius: 12px; font-weight: 700; font-size: 16px; color: var(--muted); background: var(--soft) }
+.tabs button small { font: 700 13px var(--mono); margin-left: 4px; opacity: .8 }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg) }
+.tabs button[aria-selected="true"] small { color: var(--gold) }
+.panel { display: flex; flex-direction: column; gap: 16px; padding-top: 6px }
+.intro { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 4px }
+.who { font-size: 14px; color: var(--muted); font-weight: 500 }
+.who span { margin-left: 4px }
+.intro h2 { font-size: clamp(24px, 3.6vw, 32px); letter-spacing: -0.02em }
+.lede { font-size: 17.5px; max-width: 40em }
+.flags { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-top: 4px }
+.flags div { border-radius: 12px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line) }
+.flags dt { font-size: 13px; font-weight: 700 }
+.flags dd { font-size: 15.5px; font-weight: 500 }
+.f-good dt { color: var(--gold-ink) } .f-care dt { color: var(--brick-ink) }
+.f-good { border-left: 5px solid var(--gold) !important } .f-care { border-left: 5px solid var(--brick) !important }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px }
+.card h3 { font-size: 15px; color: var(--muted); font-weight: 700 }
+.duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: start }
+.total { display: flex; align-items: center; gap: 14px }
+.total strong { flex: none; white-space: nowrap; font: 700 52px/1 var(--mono); color: var(--gold-ink) }
+.total span { font-size: 15px; font-weight: 500 }
+.bars { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px }
+.bars li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 2em; gap: 4px 10px; align-items: center }
+.bl { font-size: 14.5px; font-weight: 500 }
+.bar { height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden }
+.bar i { display: block; height: 100%; background: var(--ink); border-radius: 999px }
+.bv { font: 700 14px var(--mono); text-align: right }
+.bn { grid-column: 2 / -1; font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: -2px }
+
+.tlist { list-style: none; padding: 0; display: flex; flex-direction: column }
+.tlist li { display: grid; grid-template-columns: 8.2em 3.6em minmax(0, 1fr); gap: 2px 10px; padding: 9px 0 9px 12px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--taupe); align-items: baseline }
+.tlist li:last-child { border-bottom: 0 }
+.tm { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap }
+.tg { font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap }
+.tg small { font: 700 12px var(--mono); opacity: .85 }
+.tn { font-size: 15.5px }
+.tlist .t-good { border-left-color: var(--gold) } .tlist .t-good .tg { color: var(--gold-ink) }
+.tlist .t-care { border-left-color: var(--brick) } .tlist .t-care .tg { color: var(--brick-ink) }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px }
+.check { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px }
+.check li { position: relative; padding-left: 28px; font-size: 15.5px; line-height: 1.55 }
+.check li::before { position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 6px; font-size: 13px; font-weight: 700; display: grid; place-items: center }
+.do h3 { color: var(--gold-ink) } .do .check li::before { content: '✓'; background: var(--gold); color: var(--hero) }
+.dont h3 { color: var(--brick-ink) } .dont .check li::before { content: '✕'; background: var(--brick); color: #fff }
+
+.topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px }
+.topic h3 { font-size: 14px; color: var(--hero); background: var(--gold); align-self: flex-start; padding: 2px 10px; border-radius: 999px }
+.topic .line { font-size: 18.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em }
+.topic p { font-size: 15.5px }
+.topic p + p { margin-top: -2px }
+.tips { list-style: none; padding: 10px 0 0; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 6px }
+.tips li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.55 }
+.tips li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold) }
+.caution { background: var(--ink); color: var(--bg); border-radius: 14px; padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 2px }
+.caution b { color: var(--gold); font-size: 13.5px }
+.couple-score { align-self: stretch }
+
+/* 계산 근거 */
+.whybox { border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; background: var(--card) }
+.whybox summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 44px }
+.whybox summary span { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px }
+.whybox[open] { padding-bottom: 16px }
+.whybox[open] > * + * { margin-top: 10px }
+.whybox h4 { font-size: 15px; margin-top: 16px !important }
+table { border-collapse: collapse; width: 100% }
+.whyt { min-width: 420px; font-size: 14px }
+.whyt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 500; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line) }
+.whyt td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top }
+.whyt td:first-child { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap }
+.whyt td:nth-child(2) b { font-family: var(--mono) }
+.whyt .t-good td:nth-child(2) { color: var(--gold-ink) } .whyt .t-care td:nth-child(2) { color: var(--brick-ink) }
+.why { display: inline-block; font-size: 12.5px; padding: 1px 8px; border-radius: 999px; margin: 0 4px 4px 0; border: 1px solid var(--line) }
+.w-up { background: color-mix(in srgb, var(--gold) 22%, transparent) } .w-down { background: color-mix(in srgb, var(--brick) 16%, transparent) }
+.w-fixed { opacity: .7; background: none }
+.tech { padding-left: 1.1em; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px }
+.tech-h { font-weight: 700; margin-top: 16px !important }
+
+/* 내 일정으로 다시 뽑기 */
+.regen { border: 2px solid var(--gold) }
+.regen h3 { color: var(--gold-ink); font-size: 16px }
+.regen.readonly textarea, .regen.readonly .regen-actions, .regen.readonly > .fine:first-of-type { display: none }
+.regen-note { font-size: 14px; color: var(--muted) } .regen-note a { color: var(--gold-ink); font-weight: 700 }
+.regen textarea { width: 100%; font: inherit; font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; min-height: 6.5em }
 .regen-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center }
-.btn { background: var(--ink); color: var(--bg); border-radius: 6px; padding: 8px 16px; font-weight: 700; font-size: 14px; min-height: 40px }
+.btn { background: var(--ink); color: var(--bg); border-radius: 10px; padding: 10px 18px; font-weight: 700; font-size: 15px; min-height: 44px }
 .btn[disabled] { opacity: .55; cursor: progress }
-.regen-status { font-size: 13px; color: var(--muted) }
+.regen-status { font-size: 14px; color: var(--muted) }
 .regen-out { border-top: 1px dashed var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 12px }
-.regen-out h4 { margin: 0; font-size: 17px; font-family: var(--hanja) }
-.regen-out .meta { font-size: 12px; color: var(--muted) }
-.plan { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px }
-.plan li { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line) }
-.plan .when { font-weight: 700; font-size: 14px }
-.plan .when.tone-good { color: var(--good) } .plan .when.tone-care { color: var(--care) }
-.plan .tip { display: block; color: var(--muted); font-size: 14px }
-.regen-out ul.tips { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px }
+.regen-out h4 { font-size: 19px }
+.regen-out .meta { font-size: 12.5px; color: var(--muted) }
+.axis { display: flex; flex-direction: column; gap: 6px; padding-top: 4px }
+.ax-row { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 8px; align-items: center }
+.ax-label { font-size: 13px; font-weight: 700 }
+.ax-track { position: relative; height: 30px; background: var(--soft); border-radius: 8px; overflow: hidden }
+.ax-seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--card); overflow: hidden; font-size: 12px; white-space: nowrap; background: var(--taupe); color: #fff }
+.ax-seg b { overflow: hidden; text-overflow: ellipsis; padding: 0 4px; font-weight: 700 }
+.ax-seg.tone-good { background: var(--gold); color: var(--hero) } .ax-seg.tone-care { background: var(--brick) }
+.ax-plan .ax-seg { background: var(--card); color: var(--ink); border: 1px solid var(--line) }
+.ax-plan .ax-seg.tone-good { background: var(--gold); color: var(--hero) } .ax-plan .ax-seg.tone-care { background: var(--brick); color: #fff }
+.ax-ticks { position: relative; height: 16px }
+.ax-ticks span { position: absolute; transform: translateX(-50%); font: 11px/16px var(--mono); color: var(--muted) }
+.ax-ticks span:first-child { transform: none } .ax-ticks span:last-child { transform: translateX(-100%) }
+.plan { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px }
+.plan li { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line) }
+.plan .when { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums }
+.plan .when.tone-good { color: var(--gold-ink) } .plan .when.tone-care { color: var(--brick-ink) }
+.plan .tip { display: block; color: var(--muted); font-size: 14.5px }
+.regen-out ul.tips { border-top: 0; padding-top: 0 }
 
-footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 12.5px; display: flex; flex-direction: column; gap: 6px }
+footer { padding-block: 0 40px; color: var(--muted); font-size: 13px }
+footer .in { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px }
 footer ul { margin: 0; padding-left: 1.2em }
-@media (max-width: 480px) {
-  body { font-size: 15.5px } .dateline h1 { font-size: 21px } .tabs button { padding: 10px 12px } .pillars .big .g { font-size: 30px }
-  .timeline li { grid-template-columns: 1fr }
-  .plan li { grid-template-columns: 1fr; gap: 0 }
-  .ax-row { grid-template-columns: 2.6em 1fr; gap: 6px }
-  .ax-seg { font-size: 11px }
+
+@media (max-width: 900px) {
+  .duo { grid-template-columns: minmax(0, 1fr) }
 }
+@media (max-width: 520px) {
+  body { font-size: 16px }
+  .tiles { gap: 6px } .tile { padding: 10px 10px 12px; border-radius: 12px } .tile .tk { font-size: 12.5px }
+  .chart { padding: 14px 12px 12px } .cplot { --lab: 2.4em } .cbars { gap: 3px; height: 84px } .cb b { font-size: 10.5px; top: -16px }
+  .tlist li { grid-template-columns: max-content minmax(0, 1fr); gap: 0 10px } .tn { grid-column: 1 / -1; margin-top: 2px }
+  .plan li { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .ax-row { grid-template-columns: 2.6em minmax(0, 1fr); gap: 6px } .ax-seg { font-size: 11px }
+  .card { padding: 14px } .topics { grid-template-columns: minmax(0, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important } }
 </style>
 
-<div class="wrap">
-  <div class="cmd"><span><span class="prompt">❯</span> <b>unse</b> --who 김영지,전신혁 --date {{LATEST}}</span><span><span class="spark">✻</span> 매일 아침 6시에 새로 씁니다</span></div>
+<header class="top band"><div class="in">
+  <p class="brand"><span>✻</span>영지와 신혁의 오늘 운세</p>
   {{DATENAV}}
-  {{DAYS}}
-  <footer>
-    <ul>{{NOTES}}</ul>
-    <p>운세는 하루를 돌아보는 재미로 읽어 주세요. 중요한 결정의 근거로 삼지는 마세요.</p>
-  </footer>
-</div>
+</div></header>
+{{DAYS}}
+<footer class="band"><div class="in">
+  <ul>{{NOTES}}</ul>
+  <p>매일 아침 6시에 새로 써요. 운세는 하루를 돌아보는 재미로 읽어 주세요. 중요한 결정의 근거로 삼지는 마세요.</p>
+</div></footer>
 {{REGENDATA}}
 
 <script>
-(function () {
-  var store = { get: function (k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set: function (k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
+{
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
+  const still = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function showTab(name) {
-    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === name)) });
-    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.dataset.panel !== name });
+    document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.dataset.panel !== name });
   }
   function showDate(date) {
-    document.querySelectorAll('.day').forEach(function (d) { d.hidden = d.dataset.date !== date });
-    document.querySelectorAll('.dates button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.date === date)) });
+    document.querySelectorAll('.day').forEach((d) => { d.hidden = d.dataset.date !== date });
+    document.querySelectorAll('.dates button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.date === date)));
   }
-  document.addEventListener('click', function (e) {
-    var tab = e.target.closest('.tabs button'), date = e.target.closest('.dates button');
-    if (tab) {
-      showTab(tab.dataset.tab); store.set('unse-tab', tab.dataset.tab);
-      // 탭을 바꾸면 새 탭의 맨 위(탭 줄 바로 아래)로 올려 준다
-      var nav = tab.closest('.tabs'), panel = nav && nav.parentElement.querySelector('.panel:not([hidden])');
-      if (panel) {
-        var y = panel.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 4;
-        if (window.scrollY > y) {
-          var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          window.scrollTo({ top: Math.max(0, y), behavior: still ? 'auto' : 'smooth' });
-        }
-      }
-    }
+  // 탭 줄 바로 아래가 새 탭의 맨 위가 되도록 올린다 (force: 위에 있어도 내려간다)
+  function toPanel(day, force) {
+    const nav = day && day.querySelector('.tabs');
+    if (!nav) return;
+    const y = nav.parentElement.getBoundingClientRect().top + window.scrollY + nav.offsetTop;
+    if (force || window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: still() ? 'auto' : 'smooth' });
+  }
+  document.addEventListener('click', (e) => {
+    const tab = e.target.closest('.tabs button'), date = e.target.closest('.dates button'), tile = e.target.closest('.tile');
+    if (tab) { showTab(tab.dataset.tab); store.set('unse-tab', tab.dataset.tab); toPanel(tab.closest('.day'), false) }
+    if (tile) { showTab(tile.dataset.go); store.set('unse-tab', tile.dataset.go); toPanel(tile.closest('.day'), true) }
     if (date) showDate(date.dataset.date);
   });
-  var saved = store.get('unse-tab');
+  const saved = store.get('unse-tab');
   if (saved && document.querySelector('.panel[data-panel="' + saved + '"]')) showTab(saved);
-})();
-</script>
 
-<script>
-/* 시간 축의 '지금' 표시 (한국 시간 기준) */
-(function () {
-  var AX0 = 7, AX1 = 23;
+  // 그래프의 '지금' 표시 (한국 시간 기준, 오전 7시 ~ 밤 11시)
   function tick() {
-    var k = new Date(Date.now() + 9 * 3600e3);
-    var today = k.toISOString().slice(0, 10), h = k.getUTCHours() + k.getUTCMinutes() / 60;
-    document.querySelectorAll('.ax-now').forEach(function (n) {
-      var day = n.closest('.day'), on = day && day.dataset.date === today && h >= AX0 && h <= AX1;
+    const k = new Date(Date.now() + 9 * 3600e3);
+    const today = k.toISOString().slice(0, 10), h = k.getUTCHours() + k.getUTCMinutes() / 60;
+    document.querySelectorAll('.cplot .ax-now').forEach((n) => {
+      const day = n.closest('.day'), on = !!day && day.dataset.date === today && h >= 7 && h <= 23;
       n.hidden = !on;
-      if (on) n.style.left = ((h - AX0) / (AX1 - AX0) * 100) + '%';
+      if (on) n.style.setProperty('--x', String((h - 7) / 16));
     });
   }
   tick(); setInterval(tick, 60000);
-})();
+}
+</script>
 
-/* 내 상황으로 다시 뽑기: Claude(sample)로 다시 쓰고, 결과는 db 에 저장 */
-(function () {
-  var dataEl = document.getElementById('regen-data');
-  if (!dataEl || !window.claude || !window.claude.use) return;
-  var DATA = JSON.parse(dataEl.textContent);
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('.regen'));
-  var sample = null, db = null;
-  var TONE = { good: '좋음', care: '주의', neutral: '보통' };
-
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e }
-  function pre(h) { return h < 12 ? '오전' : h < 18 ? '오후' : h < 21 ? '저녁' : '밤' }
-  function num(h) { return h > 12 ? h - 12 : h }
-  function span(s, e) { return pre(s) + ' ' + num(s) + '–' + (pre(e - 0.5) === pre(s) ? '' : pre(e) + ' ') + num(e) + '시' }
-  function clean(res) {
-    if (!res || typeof res !== 'object') return null;
-    var plan = (Array.isArray(res.plan) ? res.plan : []).map(function (p) {
-      var s = Math.round(Number(p && p.start)), e = Math.round(Number(p && p.end));
-      if (!isFinite(s) || !isFinite(e)) return null;
-      s = Math.max(7, Math.min(22, s)); e = Math.max(s + 1, Math.min(23, e));
-      return { start: s, end: e, task: String(p.task || '').slice(0, 60), tone: TONE[p.tone] ? p.tone : 'neutral', tip: String(p.tip || '').slice(0, 240) };
-    }).filter(Boolean).sort(function (a, b) { return a.start - b.start }).slice(0, 8);
-    return { title: String(res.title || '').slice(0, 80), summary: String(res.summary || '').slice(0, 700), plan: plan,
-      tips: (Array.isArray(res.tips) ? res.tips : []).slice(0, 5).map(function (t) { return String(t).slice(0, 240) }),
-      caution: String(res.caution || '').slice(0, 300) };
-  }
-  function render(box, r, updatedAt) {
-    var out = box.querySelector('.regen-out');
-    out.replaceChildren();
-    if (!r) { out.hidden = true; return }
-    out.appendChild(el('h4', '', r.title || '다시 뽑은 오늘'));
-    if (updatedAt) out.appendChild(el('p', 'meta', new Date(updatedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' 에 뽑음'));
-    if (r.summary) out.appendChild(el('p', '', r.summary));
-    if (r.plan.length) {
-      // 원래 운세 줄 + 내 계획 줄을 같은 시간 축에
-      var who = DATA.people[box.dataset.who];
-      var axis = el('div', 'axis'); axis.setAttribute('aria-hidden', 'true');
-      var mk = function (label, items, extra) {
-        var row = el('div', 'ax-row' + (extra || '')), tr = el('div', 'ax-track');
-        row.appendChild(el('span', 'ax-label', label));
-        items.forEach(function (x) {
-          var sg = el('span', 'ax-seg tone-' + x.tone);
-          sg.style.left = ((x.s - 7) / 16 * 100) + '%'; sg.style.width = ((x.e - x.s) / 16 * 100) + '%';
-          sg.title = x.title; sg.appendChild(el('b', '', x.label)); tr.appendChild(sg);
-        });
-        row.appendChild(tr); return row;
-      };
-      axis.appendChild(mk('운세', who.timeline.filter(function (t) { return t.range }).map(function (t) {
-        return { s: t.range[0], e: t.range[1], tone: t.tone, label: TONE[t.tone], title: t.time + ' · ' + t.note } })));
-      axis.appendChild(mk('내 일', r.plan.map(function (p) {
-        return { s: p.start, e: p.end, tone: p.tone, label: p.task, title: span(p.start, p.end) + ' · ' + p.task } }), ' ax-plan'));
-      var sc = document.querySelector('.ax-scale'); if (sc) axis.appendChild(sc.cloneNode(true));
-      out.appendChild(axis);
-      var ul = el('ul', 'plan');
-      r.plan.forEach(function (p) {
-        var li = el('li'); li.appendChild(el('span', 'when tone-' + p.tone, span(p.start, p.end)));
-        var body = el('span'); body.appendChild(el('b', '', p.task)); body.appendChild(el('span', 'tip', p.tip));
-        li.appendChild(body); ul.appendChild(li);
-      });
-      out.appendChild(ul);
+<script>
+/* 내 일정으로 다시 뽑기: Claude(sample)로 다시 쓰고, 결과는 db 에 저장 */
+{
+  const dataEl = document.getElementById('regen-data');
+  if (dataEl && window.claude && window.claude.use) {
+    const DATA = JSON.parse(dataEl.textContent);
+    const boxes = Array.from(document.querySelectorAll('.regen'));
+    let sample = null, db = null;
+    const TONE = { good: '좋음', care: '주의', neutral: '보통' };
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e };
+    const pre = (h) => h < 12 ? '오전' : h < 18 ? '오후' : h < 21 ? '저녁' : '밤';
+    const num = (h) => h > 12 ? h - 12 : h;
+    const span = (s, e) => pre(s) + ' ' + num(s) + '–' + (s < 12 && e > 12 ? '오후 ' : '') + num(e) + '시';
+    function clean(res) {
+      if (!res || typeof res !== 'object') return null;
+      const plan = (Array.isArray(res.plan) ? res.plan : []).map((p) => {
+        let s = Math.round(Number(p && p.start)), e = Math.round(Number(p && p.end));
+        if (!isFinite(s) || !isFinite(e)) return null;
+        s = Math.max(7, Math.min(22, s)); e = Math.max(s + 1, Math.min(23, e));
+        return { start: s, end: e, task: String(p.task || '').slice(0, 60), tone: TONE[p.tone] ? p.tone : 'neutral', tip: String(p.tip || '').slice(0, 240) };
+      }).filter(Boolean).sort((a, b) => a.start - b.start).slice(0, 8);
+      return { title: String(res.title || '').slice(0, 80), summary: String(res.summary || '').slice(0, 700), plan,
+        tips: (Array.isArray(res.tips) ? res.tips : []).slice(0, 5).map((t) => String(t).slice(0, 240)),
+        caution: String(res.caution || '').slice(0, 300) };
     }
-    if (r.tips.length) { var tl = el('ul', 'tips'); r.tips.forEach(function (t) { tl.appendChild(el('li', '', t)) }); out.appendChild(tl) }
-    if (r.caution) { var c = el('p', ''); c.appendChild(el('b', '', '조심 ')); c.appendChild(document.createTextNode(r.caution)); out.appendChild(c) }
-    out.hidden = false;
-  }
-  function prompt(who, ctx) {
-    var p = DATA.people[who];
-    return [
-      '너는 "영지와 신혁의 운세" 페이지에서 하루 운세를 풀어 주는 친구야.',
-      '아래는 ' + p.fullName + '(' + p.name + ')의 ' + DATA.date + ' (' + DATA.weekday + ') 운세 데이터와, 본인이 직접 적은 "오늘 할 일/상황"이야.',
-      '이걸로 오늘 하루를 다시 풀어 줘.',
-      '',
-      '규칙:',
-      '- 친구처럼 장난스러운 반말. ㅋㅋ, ㅠㅠ 자연스럽게 섞기. "너 원래 ~잖아? 근데 오늘은 ~해" 느낌을 한 번 넣기.',
-      '- 어려운 사주 용어(십성, 충, 합, 형, 귀인, 일진 같은 말)는 쓰지 말고 쉬운 말로.',
-      '- 운세 데이터의 시간대별 좋음/보통/주의를 근거로, 적어 준 일을 언제 어떻게 하면 좋을지 아주 구체적으로.',
-      '- 시간이 이미 정해진 일정은 옮기라고 하지 말고, 그 시간을 어떻게 살리거나 버틸지 알려 줘. 시간이 정해지지 않은 일은 좋은 시간대에 배치해.',
-      '- 적힌 일과 데이터에 없는 사실을 지어내지 마. 회사 이름, 사람 이름 새로 만들지 마.',
-      '- 두 사람은 부부고 둘 다 회사원이야. 재미로 보는 운세라서 건강·돈 큰 결정은 단정하지 마.',
-      '',
-      '출력은 JSON 하나만. 다른 말 없이. 형식:',
-      '{"title":"오늘의 별명 한 줄","summary":"2~3문장 총평","plan":[{"start":10,"end":11,"task":"짧은 할 일 이름(15자 이내)","tone":"good|neutral|care","tip":"그 시간에 어떻게 하면 좋은지 1~2문장"}],"tips":["구체적인 팁 3~4개"],"caution":"딱 하나 조심할 것 한 문장"}',
-      'plan 은 시간순 3~7개. start, end 는 24시간제 정수이고 7 이상 23 이하, start < end. tone 은 그 시간대 운세의 결에 맞춰.',
-      '',
-      '운세 데이터:',
-      JSON.stringify({ 사람: { 이름: p.fullName, 한줄: p.oneLine }, 오늘제목: DATA.headline, 오늘총평: p.summary, 키워드: p.keywords, 점수: p.scores,
-        시간대: p.timeline.map(function (t) { return t.time + ' [' + TONE[t.tone] + '] ' + t.note }), 하면좋은일: p.dos, 참는일: p.donts, 조심: p.caution, 행운: p.lucky, 부부: DATA.couple }),
-      '',
-      '부부 상황 메모:', DATA.context || '-',
-      '',
-      '오늘 할 일/상황 (' + p.name + '이(가) 직접 적음):',
-      '<<<', ctx, '>>>'
-    ].join('\n');
-  }
-  function errText(code) {
-    return code === 'rate_limited' ? '지금 Claude가 바빠 ㅠㅠ 조금 있다가 다시 눌러 줘.'
+    function axisRow(label, items, extra) {
+      const row = el('div', 'ax-row' + (extra || '')), tr = el('div', 'ax-track');
+      row.appendChild(el('span', 'ax-label', label));
+      items.forEach((x) => {
+        const sg = el('span', 'ax-seg tone-' + x.tone);
+        sg.style.left = ((x.s - 7) / 16 * 100) + '%'; sg.style.width = ((x.e - x.s) / 16 * 100) + '%';
+        sg.title = x.title; sg.appendChild(el('b', '', x.label)); tr.appendChild(sg);
+      });
+      row.appendChild(tr); return row;
+    }
+    function scale() {
+      const row = el('div', 'ax-row'), t = el('div', 'ax-ticks');
+      row.appendChild(el('span', 'ax-label', ''));
+      for (let h = 7; h <= 23; h += 2) { const s = el('span', '', h === 13 ? '오후 1' : num(h)); s.style.left = ((h - 7) / 16 * 100) + '%'; t.appendChild(s) }
+      row.appendChild(t); return row;
+    }
+    function render(box, r, updatedAt) {
+      const out = box.querySelector('.regen-out');
+      out.replaceChildren();
+      if (!r) { out.hidden = true; return }
+      out.appendChild(el('h4', '', r.title || '다시 뽑은 오늘'));
+      if (updatedAt) out.appendChild(el('p', 'meta', new Date(updatedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' 에 뽑음'));
+      if (r.summary) out.appendChild(el('p', '', r.summary));
+      if (r.plan.length) {
+        const who = DATA.people[box.dataset.who];
+        const axis = el('div', 'axis'); axis.setAttribute('aria-hidden', 'true');
+        axis.appendChild(axisRow('운세', who.timeline.filter((t) => t.range).map((t) => ({ s: t.range[0], e: t.range[1], tone: t.tone, label: TONE[t.tone], title: t.time + ' · ' + t.note }))));
+        axis.appendChild(axisRow('내 일', r.plan.map((p) => ({ s: p.start, e: p.end, tone: p.tone, label: p.task, title: span(p.start, p.end) + ' · ' + p.task })), ' ax-plan'));
+        axis.appendChild(scale());
+        out.appendChild(axis);
+        const ul = el('ul', 'plan');
+        r.plan.forEach((p) => {
+          const li = el('li'); li.appendChild(el('span', 'when tone-' + p.tone, span(p.start, p.end)));
+          const body = el('span'); body.appendChild(el('b', '', p.task)); body.appendChild(el('span', 'tip', p.tip));
+          li.appendChild(body); ul.appendChild(li);
+        });
+        out.appendChild(ul);
+      }
+      if (r.tips.length) { const tl = el('ul', 'tips'); r.tips.forEach((t) => tl.appendChild(el('li', '', t))); out.appendChild(tl) }
+      if (r.caution) { const c = el('p', ''); c.appendChild(el('b', '', '조심 ')); c.appendChild(document.createTextNode(r.caution)); out.appendChild(c) }
+      out.hidden = false;
+    }
+    function prompt(who, ctx) {
+      const p = DATA.people[who];
+      return [
+        '너는 "영지와 신혁의 운세" 페이지에서 하루 운세를 풀어 주는 친구야.',
+        '아래는 ' + p.fullName + '(' + p.name + ')의 ' + DATA.date + ' (' + DATA.weekday + ') 운세 데이터와, 본인이 직접 적은 "오늘 할 일/상황"이야.',
+        '이걸로 오늘 하루를 다시 풀어 줘.',
+        '',
+        '규칙:',
+        '- 친구처럼 장난스러운 반말. ㅋㅋ, ㅠㅠ 자연스럽게 섞기. 문장은 짧게.',
+        '- 어려운 사주 용어(십성, 충, 합, 형, 귀인, 일진 같은 말)는 쓰지 말고 쉬운 말로.',
+        '- 운세 데이터의 시간대별 점수(좋음/보통/주의)와 그 이유를 근거로, 적어 준 일을 언제 어떻게 하면 좋을지 아주 구체적으로.',
+        '- 시간이 이미 정해진 일정은 옮기라고 하지 말고, 그 시간을 어떻게 살리거나 버틸지 알려 줘. 시간이 정해지지 않은 일은 점수 높은 시간대에 배치해.',
+        '- 적힌 일과 데이터에 없는 사실을 지어내지 마. 회사 이름, 사람 이름 새로 만들지 마.',
+        '- 두 사람은 부부고 둘 다 회사원이야. 재미로 보는 운세라서 건강·돈 큰 결정은 단정하지 마.',
+        '',
+        '출력은 JSON 하나만. 다른 말 없이. 형식:',
+        '{"title":"오늘의 별명 한 줄","summary":"2~3문장 총평","plan":[{"start":10,"end":11,"task":"짧은 할 일 이름(15자 이내)","tone":"good|neutral|care","tip":"그 시간에 어떻게 하면 좋은지 1~2문장"}],"tips":["구체적인 팁 3~4개"],"caution":"딱 하나 조심할 것 한 문장"}',
+        'plan 은 시간순 3~7개. start, end 는 24시간제 정수이고 7 이상 23 이하, start < end. tone 은 그 시간대 운세의 결에 맞춰.',
+        '',
+        '운세 데이터:',
+        JSON.stringify({ 사람: { 이름: p.fullName, 한줄: p.oneLine }, 오늘제목: DATA.title, 오늘별명: p.nickname, 오늘총평: p.summary, 점수: p.scores,
+          시간대: p.timeline.map((t) => t.time + ' [' + TONE[t.tone] + (t.score != null ? ' ' + t.score + '점' : '') + '] ' + t.note + (t.why && t.why.length ? ' (이유: ' + t.why.join(', ') + ')' : '')),
+          분야: p.topics, 하면좋은일: p.dos, 참을일: p.donts, 조심: p.caution, 부부: DATA.couple }),
+        '',
+        '부부 상황 메모:', DATA.context || '-',
+        '',
+        '오늘 할 일/상황 (' + p.name + '이(가) 직접 적음):',
+        '<<<', ctx, '>>>'
+      ].join('\n');
+    }
+    const errText = (code) => code === 'rate_limited' ? '지금 Claude가 바빠 ㅠㅠ 조금 있다가 다시 눌러 줘.'
       : code === 'invalid_json' ? '답이 꼬였어 ㅋㅋ 한 번만 더 눌러 줘.'
       : code === 'cancelled' ? '멈췄어.'
       : '다시 뽑기에 실패했어 ㅠㅠ (' + code + ')';
+
+    boxes.forEach((box) => {
+      const who = box.dataset.who, ta = box.querySelector('textarea'), btn = box.querySelector('.regen-go'), st = box.querySelector('.regen-status');
+      btn.addEventListener('click', async () => {
+        const ctx = ta.value.trim();
+        if (!ctx) { st.textContent = '오늘 할 일이나 상황을 먼저 적어 줘 ㅋㅋ'; ta.focus(); return }
+        if (!sample) return;
+        btn.disabled = true; st.textContent = '다시 뽑는 중… (10~30초)';
+        try {
+          const r = clean(await sample.json(prompt(who, ctx), { cache: false }));
+          if (!r) throw { code: 'invalid_json' };
+          const now = Date.now();
+          render(box, r, now); st.textContent = '다 뽑았어!';
+          if (db) {
+            try { await db.doc('custom/' + DATA.date + '-' + who).set({ context: ctx.slice(0, 1200), result: r, updatedAt: now }); st.textContent = '다 뽑았어! 저장도 했어.' }
+            catch (e) { st.textContent = '다 뽑았어! (저장은 안 됐어: 이 페이지에 쓰기 권한이 없나 봐)' }
+          }
+        } catch (e) {
+          const code = (e && e.code) || 'error';
+          st.textContent = errText(code);
+          if (code === 'not_granted') { btn.hidden = true; st.textContent = 'Claude 사용이 허락되지 않아서 이 기능은 쉬는 중이야.' }
+        } finally { btn.disabled = false }
+      });
+    });
+
+    window.claude.use('sample').then((s) => {
+      sample = s;
+      if (s) boxes.forEach((b) => { b.hidden = false; b.classList.remove('readonly') });
+    });
+    window.claude.use('db').then((d) => {
+      db = d; if (!d) return;
+      boxes.forEach((box) => {
+        const who = box.dataset.who; let done = false;
+        const timer = setTimeout(() => { done = true }, 10000);
+        d.doc('custom/' + DATA.date + '-' + who).get().then((snap) => {
+          clearTimeout(timer); if (done || !snap.exists) return;
+          const v = snap.data() || {};
+          const ta = box.querySelector('textarea');
+          if (!ta.value && typeof v.context === 'string') ta.value = v.context;
+          const r = clean(v.result);
+          if (r) { render(box, r, Number(v.updatedAt) || 0); box.hidden = false; if (!sample) box.classList.add('readonly') }
+        }).catch(() => clearTimeout(timer));
+      });
+    });
   }
-
-  boxes.forEach(function (box) {
-    var who = box.dataset.who, ta = box.querySelector('textarea'), btn = box.querySelector('.regen-go'), st = box.querySelector('.regen-status');
-    btn.addEventListener('click', async function () {
-      var ctx = ta.value.trim();
-      if (!ctx) { st.textContent = '오늘 할 일이나 상황을 먼저 적어 줘 ㅋㅋ'; ta.focus(); return }
-      if (!sample) return;
-      btn.disabled = true; st.textContent = '운세 다시 뽑는 중… (10~30초)';
-      try {
-        var r = clean(await sample.json(prompt(who, ctx), { cache: false }));
-        if (!r) throw { code: 'invalid_json' };
-        var now = Date.now();
-        render(box, r, now); st.textContent = '다 뽑았어!';
-        if (db) {
-          try { await db.doc('custom/' + DATA.date + '-' + who).set({ context: ctx.slice(0, 1200), result: r, updatedAt: now }); st.textContent = '다 뽑았어! 저장도 했어.' }
-          catch (e) { st.textContent = '다 뽑았어! (저장은 안 됐어: 이 페이지에 쓰기 권한이 없나 봐)' }
-        }
-      } catch (e) {
-        var code = (e && e.code) || 'error';
-        st.textContent = errText(code);
-        if (code === 'not_granted') { btn.hidden = true; st.textContent = 'Claude 사용이 허락되지 않아서 이 기능은 쉬는 중이야.' }
-      } finally { btn.disabled = false }
-    });
-  });
-
-  window.claude.use('sample').then(function (s) {
-    sample = s;
-    if (s) boxes.forEach(function (b) { b.hidden = false; b.classList.remove('readonly') });
-  });
-  window.claude.use('db').then(function (d) {
-    db = d; if (!d) return;
-    boxes.forEach(function (box) {
-      var who = box.dataset.who, done = false;
-      var timer = setTimeout(function () { done = true }, 10000);
-      d.doc('custom/' + DATA.date + '-' + who).get().then(function (snap) {
-        clearTimeout(timer); if (done || !snap.exists) return;
-        var v = snap.data() || {};
-        var ta = box.querySelector('textarea');
-        if (!ta.value && typeof v.context === 'string') ta.value = v.context;
-        var r = clean(v.result);
-        if (r) { render(box, r, Number(v.updatedAt) || 0); box.hidden = false; if (!sample) box.classList.add('readonly') }
-      }).catch(function () { clearTimeout(timer) });
-    });
-  });
-})();
+}
 </script>

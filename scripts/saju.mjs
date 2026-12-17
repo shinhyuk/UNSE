@@ -140,6 +140,45 @@ function stars(natal, branch) {
   return s;
 }
 
+// 시간대 점수: 원국에 고정된 요소(늘 같은 결)는 약하게, 그날 바뀌는 요소는 세게 반영한다.
+//  - 바뀌는 것: 그 시간 천간의 기운(5일 주기), 오늘 일지와의 합·충, 오늘 일간과의 천간 합·충,
+//    오늘 일간 기준 귀인, 오늘 일주의 공망(10일 주기)
+//  - 고정된 것: 원국 지지와의 합·충, 원국 일간 기준 귀인, 시간 지지의 기운
+// why 는 화면에 그대로 보여 줄 쉬운 말이다.
+const GOD_SCORE = { 정인: [1.6, '땔감 들어옴'], 편인: [1.2, '땔감 들어옴'], 비견: [0.8, '같은 불이 도와줌'], 겁재: [0.4, '큰 불 옆이라 북적'],
+  정재: [0.4, '돈 감각 살아남'], 편재: [0.2, '돈 감각 살아남'], 정관: [-0.4, '눈치 보이는 결'], 편관: [-1.2, '압박이 셈'],
+  식신: [-0.4, '흙이 불을 덮음'], 상관: [-0.9, '말이 앞서기 쉬움'] };
+const REL_W = { 육합: 2, 반합: 1.4, 충: -2.6, 형: -1.6, 자형: -1, 파: -1, 해: -1, 원진: -1.2 };
+function hourOutlook(natal, tp, hs, hb, todayVoid) {
+  const dm = natal.day.stemIdx, B = BRANCHES[hb], why = [];
+  let s = 0;
+  const add = (v, text) => { s += v; if (text && !why.some((w) => w.text === text)) why.push({ text, good: v > 0, fixed: false }); };
+  const fixed = (v, text) => { s += v; if (text && !why.some((w) => w.text === text)) why.push({ text, good: v > 0, fixed: true }); };
+  const [gv, gt] = GOD_SCORE[tenGod(dm, hs)];
+  add(gv, Math.abs(gv) >= 0.8 ? gt : null);
+  // 오늘 일지와의 관계 (매일 바뀜)
+  const dr = branchRelations(B, tp.day.branch);
+  if (dr.length) {
+    const w = dr.reduce((a, r) => a + (REL_W[r.type] ?? 0), 0), pos = dr.some((r) => (REL_W[r.type] ?? 0) > 0);
+    add(w, dr.some((r) => r.type === '충') ? '오늘 기운이랑 정면충돌'
+      : w > 0 ? (dr.length > 1 ? '오늘 기운이랑 손잡음 (살짝 삐걱)' : '오늘 기운이랑 손잡음')
+      : pos ? '오늘 기운이랑 손잡다 삐걱' : '오늘 기운이랑 엇갈림');
+  }
+  for (const r of stemRelations(STEMS[hs], tp.day.stem)) add(r.type === '천간합' ? 0.8 : -0.8, r.type === '천간합' ? '오늘 하늘이랑 손잡음' : '오늘 하늘이랑 부딪힘');
+  if (NOBLE[tp.day.stemIdx].includes(B)) add(1.8, '오늘의 귀인 시간');
+  if (todayVoid.includes(B)) add(-1.8, '오늘은 헛도는 시간');
+  // 원국과의 관계 (매일 같음): 작게, 합쳐서 ±1.2 안에서
+  let n = 0;
+  for (const [, p] of Object.entries(natal)) for (const r of branchRelations(B, p.branch)) n += (REL_W[r.type] ?? 0) * 0.35;
+  n = Math.max(-1.2, Math.min(1.2, n));
+  if (Math.abs(n) >= 0.5) fixed(n, n > 0 ? '타고난 자리랑 잘 맞음' : '타고난 자리랑 껄끄러움');
+  else s += n;
+  if (NOBLE[dm].includes(B)) fixed(0.7, '타고난 귀인 자리');
+  const score = Math.round(Math.max(18, Math.min(95, 52 + s * 8.5)));
+  const tone = score >= 62 ? 'good' : score <= 42 ? 'care' : 'neutral';
+  return { score, tone, why };
+}
+
 function elementCount(natal) {
   const c = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
   for (const p of Object.values(natal)) { c[p.stemElement]++; c[p.branchElement]++; }
@@ -191,6 +230,7 @@ export function dailyFacts(dateStr, people) {
     const nat = natalChart(person); natals[id] = nat;
     const dm = nat.raw.day.stemIdx;
     const voidHit = nat.void.includes(tp.day.branch);
+    const todayVoid = voidBranches(today.dayIdx);
     const hours = [];
     for (let hb = 0; hb < 12; hb++) {
       const hs = mod((tp.day.stemIdx % 5) * 2 + hb, 10);
@@ -200,6 +240,10 @@ export function dailyFacts(dateStr, people) {
         stemGod: tenGod(dm, hs), branchGod: branchGod(dm, hb), stage: stage(dm, hb),
         relations: Object.entries(nat.raw).flatMap(([pos, n]) => branchRelations(BRANCHES[hb], n.branch).map((r) => `${POS_KO[pos]}지와 ${r.note}`)),
         stars: stars(nat.raw, BRANCHES[hb]), void: nat.void.includes(BRANCHES[hb]),
+        todayRelations: [...branchRelations(BRANCHES[hb], tp.day.branch).map((r) => `일진 지지와 ${r.note}`),
+          ...stemRelations(STEMS[hs], tp.day.stem).map((r) => `일진 천간과 ${r.note}`)],
+        todayNoble: NOBLE[tp.day.stemIdx].includes(BRANCHES[hb]), todayVoid: todayVoid.includes(BRANCHES[hb]),
+        outlook: hourOutlook(nat.raw, tp, hs, hb, todayVoid),
       });
     }
     facts.people[id] = {

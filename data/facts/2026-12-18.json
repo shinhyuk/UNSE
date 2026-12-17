@@ -241,7 +241,26 @@
               "도화(일지 기준)",
               "도화(년지 기준)"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 34,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "말이 앞서기 쉬움",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 껄끄러움",
+                  "good": false,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "01–03시",
@@ -257,7 +276,21 @@
               "시지와 丑未형"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 38,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "타고난 자리랑 껄끄러움",
+                  "good": false,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "03–05시",
@@ -271,7 +304,15 @@
               "일지와 寅亥파"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 55,
+              "tone": "neutral",
+              "why": []
+            }
           },
           {
             "time": "05–07시",
@@ -286,7 +327,28 @@
               "시지와 卯未 (亥卯未 木국)"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 천간과 辛丙합 → 水"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 65,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "오늘 하늘이랑 손잡음",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 잘 맞음",
+                  "good": true,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "07–09시",
@@ -299,7 +361,23 @@
               "일지와 辰亥원진"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 천간과 壬丙충"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 44,
+              "tone": "neutral",
+              "why": [
+                {
+                  "text": "오늘 하늘이랑 부딪힘",
+                  "good": false,
+                  "fixed": false
+                }
+              ]
+            }
           },
           {
             "time": "09–11시",
@@ -315,7 +393,29 @@
               "역마(일지 기준)",
               "역마(년지 기준)"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 巳寅형",
+              "일진 지지와 巳寅해"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 18,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "압박이 셈",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘 기운이랑 엇갈림",
+                  "good": false,
+                  "fixed": false
+                }
+              ]
+            }
           },
           {
             "time": "11–13시",
@@ -328,7 +428,33 @@
               "시지와 午未합 → 火·土"
             ],
             "stars": [],
-            "void": true
+            "void": true,
+            "todayRelations": [
+              "일진 지지와 午寅 (寅午戌 火국)"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 88,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "땔감 들어옴",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘 기운이랑 손잡음",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 잘 맞음",
+                  "good": true,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "13–15시",
@@ -343,7 +469,21 @@
               "화개(일지 기준)",
               "화개(년지 기준)"
             ],
-            "void": true
+            "void": true,
+            "todayRelations": [],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 66,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "땔감 들어옴",
+                  "good": true,
+                  "fixed": false
+                }
+              ]
+            }
           },
           {
             "time": "15–17시",
@@ -355,7 +495,24 @@
               "일지와 申亥해"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 申寅충",
+              "일진 지지와 申寅형"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 18,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "오늘 기운이랑 정면충돌",
+                  "good": false,
+                  "fixed": false
+                }
+              ]
+            }
           },
           {
             "time": "17–19시",
@@ -369,7 +526,38 @@
             "stars": [
               "천을귀인"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 酉寅원진"
+            ],
+            "todayNoble": true,
+            "todayVoid": false,
+            "outlook": {
+              "score": 67,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "같은 불이 도와줌",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘 기운이랑 엇갈림",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘의 귀인 시간",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 귀인 자리",
+                  "good": true,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "19–21시",
@@ -385,7 +573,38 @@
               "시지와 戌未파"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 戌寅 (寅午戌 火국)"
+            ],
+            "todayNoble": false,
+            "todayVoid": true,
+            "outlook": {
+              "score": 31,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "말이 앞서기 쉬움",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘 기운이랑 손잡음",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘은 헛도는 시간",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 껄끄러움",
+                  "good": false,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "21–23시",
@@ -401,7 +620,44 @@
             "stars": [
               "천을귀인"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 亥寅합 → 木",
+              "일진 지지와 亥寅파"
+            ],
+            "todayNoble": true,
+            "todayVoid": true,
+            "outlook": {
+              "score": 68,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "오늘 기운이랑 손잡음 (살짝 삐걱)",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘의 귀인 시간",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘은 헛도는 시간",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 잘 맞음",
+                  "good": true,
+                  "fixed": true
+                },
+                {
+                  "text": "타고난 귀인 자리",
+                  "good": true,
+                  "fixed": true
+                }
+              ]
+            }
           }
         ]
       }
@@ -616,7 +872,21 @@
             "stars": [
               "도화(일지 기준)"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 49,
+              "tone": "neutral",
+              "why": [
+                {
+                  "text": "말이 앞서기 쉬움",
+                  "good": false,
+                  "fixed": false
+                }
+              ]
+            }
           },
           {
             "time": "01–03시",
@@ -629,7 +899,21 @@
               "년지와 丑午원진"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 42,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "타고난 자리랑 껄끄러움",
+                  "good": false,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "03–05시",
@@ -643,7 +927,21 @@
               "일지와 寅亥파"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 63,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "타고난 자리랑 잘 맞음",
+                  "good": true,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "05–07시",
@@ -658,7 +956,23 @@
             "stars": [
               "도화(년지 기준)"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 천간과 辛丙합 → 水"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 62,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "오늘 하늘이랑 손잡음",
+                  "good": true,
+                  "fixed": false
+                }
+              ]
+            }
           },
           {
             "time": "07–09시",
@@ -672,7 +986,28 @@
               "시지와 辰丑파"
             ],
             "stars": [],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 천간과 壬丙충"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 32,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "오늘 하늘이랑 부딪힘",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 껄끄러움",
+                  "good": false,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "09–11시",
@@ -688,7 +1023,29 @@
             "stars": [
               "역마(일지 기준)"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 巳寅형",
+              "일진 지지와 巳寅해"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 20,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "압박이 셈",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘 기운이랑 엇갈림",
+                  "good": false,
+                  "fixed": false
+                }
+              ]
+            }
           },
           {
             "time": "11–13시",
@@ -704,7 +1061,33 @@
               "시지와 午丑원진"
             ],
             "stars": [],
-            "void": true
+            "void": true,
+            "todayRelations": [
+              "일진 지지와 午寅 (寅午戌 火국)"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 67,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "땔감 들어옴",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘 기운이랑 손잡음",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 껄끄러움",
+                  "good": false,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "13–15시",
@@ -723,7 +1106,26 @@
             "stars": [
               "화개(일지 기준)"
             ],
-            "void": true
+            "void": true,
+            "todayRelations": [],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 52,
+              "tone": "neutral",
+              "why": [
+                {
+                  "text": "땔감 들어옴",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 껄끄러움",
+                  "good": false,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "15–17시",
@@ -737,7 +1139,24 @@
             "stars": [
               "역마(년지 기준)"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 申寅충",
+              "일진 지지와 申寅형"
+            ],
+            "todayNoble": false,
+            "todayVoid": false,
+            "outlook": {
+              "score": 18,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "오늘 기운이랑 정면충돌",
+                  "good": false,
+                  "fixed": false
+                }
+              ]
+            }
           },
           {
             "time": "17–19시",
@@ -752,7 +1171,43 @@
             "stars": [
               "천을귀인"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 酉寅원진"
+            ],
+            "todayNoble": true,
+            "todayVoid": false,
+            "outlook": {
+              "score": 78,
+              "tone": "good",
+              "why": [
+                {
+                  "text": "같은 불이 도와줌",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘 기운이랑 엇갈림",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘의 귀인 시간",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 잘 맞음",
+                  "good": true,
+                  "fixed": true
+                },
+                {
+                  "text": "타고난 귀인 자리",
+                  "good": true,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "19–21시",
@@ -768,7 +1223,38 @@
             "stars": [
               "화개(년지 기준)"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 戌寅 (寅午戌 火국)"
+            ],
+            "todayNoble": false,
+            "todayVoid": true,
+            "outlook": {
+              "score": 36,
+              "tone": "care",
+              "why": [
+                {
+                  "text": "말이 앞서기 쉬움",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘 기운이랑 손잡음",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘은 헛도는 시간",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 자리랑 껄끄러움",
+                  "good": false,
+                  "fixed": true
+                }
+              ]
+            }
           },
           {
             "time": "21–23시",
@@ -782,7 +1268,39 @@
             "stars": [
               "천을귀인"
             ],
-            "void": false
+            "void": false,
+            "todayRelations": [
+              "일진 지지와 亥寅합 → 木",
+              "일진 지지와 亥寅파"
+            ],
+            "todayNoble": true,
+            "todayVoid": true,
+            "outlook": {
+              "score": 60,
+              "tone": "neutral",
+              "why": [
+                {
+                  "text": "오늘 기운이랑 손잡음 (살짝 삐걱)",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘의 귀인 시간",
+                  "good": true,
+                  "fixed": false
+                },
+                {
+                  "text": "오늘은 헛도는 시간",
+                  "good": false,
+                  "fixed": false
+                },
+                {
+                  "text": "타고난 귀인 자리",
+                  "good": true,
+                  "fixed": true
+                }
+              ]
+            }
           }
         ]
       }
