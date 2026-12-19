@@ -10,11 +10,21 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const paras = (s) => String(s ?? '').split(/\n\n+/).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
 const TONE = { good: '좋음', care: '주의', neutral: '보통' };
-const SCORE_LABELS = [['love', '부부 사이'], ['money', '돈'], ['work', '회사 일'], ['health', '건강']];
+const SCORE_LABELS = [['love', '부부'], ['money', '돈'], ['work', '회사'], ['health', '건강']];
 const IDS = ['yeongji', 'shinhyuk'];
+const SEAL = { yeongji: '榮', shinhyuk: '伸' };
 // 매일 같은 말이 되기 쉬운 옛 꼭지는 화면에서 뺀다 (예전 날짜 글 호환)
 const DROP = new Set(['오늘 하루의 큰 그림', '이번 달과 올해', '이름으로 본 오늘', '아기 계획']);
 const RENAME = { 회사에서: '회사', '부부 사이': '부부', '오늘 두 사람 사이': '오늘 둘 사이', '함께하면 좋은 일': '같이 하면 좋은 것', '조심할 일': '조심할 것' };
+// 분야 카드의 선 아이콘 (24×24)
+const ICON = {
+  회사: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
+  돈: '<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2s1 1.7 2.8 2 2.9.8 2.9 2.1-1.2 2.1-2.9 2.1c-1.3 0-2.4-.5-3-1.4M12 6.5v11"/>',
+  부부: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  건강: '<path d="M3 12h4l2.5-5 4 10 2.5-5H21"/>',
+  star: '<path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/>',
+};
+const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] ?? ICON.star}</svg>`;
 
 // 시간 문자열 ↔ 숫자
 const PM = new Set(['오후', '저녁', '밤']);
@@ -31,7 +41,6 @@ const pre = (h) => (h < 12 ? '오전' : h < 18 ? '오후' : h < 21 ? '저녁' : 
 const num = (h) => (h > 12 ? h - 12 : h);
 const slotTime = (s, e) => `${pre(s)} ${num(s)}–${s < 12 && e > 12 ? '오후 ' : ''}${num(e)}시`;
 const AX = [7, 23];
-const pct = (h) => +(((h - AX[0]) / (AX[1] - AX[0])) * 100).toFixed(3);
 
 const people = read('data/people.json');
 const profile = read('data/profile.json');
@@ -45,50 +54,51 @@ const hoursOf = (f, id) => f.people[id].today.hours.slice(4, 12).map((h, i) => {
   return { s, e: s + 2, time: slotTime(s, s + 2), score: h.outlook.score, tone: h.outlook.tone, why: h.outlook.why };
 });
 const pick = (list, head) => (list ?? []).find((x) => x.startsWith(head))?.replace(/^[^:]+:\s*/, '') ?? '';
+const goodTimes = (hrs, n = 2) => [...hrs].filter((h) => h.tone === 'good').sort((a, b) => b.score - a.score).slice(0, n);
+const careTimes = (hrs, n = 2) => [...hrs].filter((h) => h.tone === 'care').sort((a, b) => a.score - b.score).slice(0, n);
 
-function chart(hrs, id) {
-  const name = people[id].name;
-  const best = [...hrs].sort((a, b) => b.score - a.score)[0], worst = [...hrs].sort((a, b) => a.score - b.score)[0];
-  const label = `${name}: 제일 좋은 시간 ${best.time} ${best.score}점, 제일 조심할 시간 ${worst.time} ${worst.score}점`;
-  return `<div class="crow"><span class="cname">${esc(name)}</span><div class="cbars" role="img" aria-label="${esc(label)}">${hrs.map((h) =>
-    `<span class="cb t-${h.tone}" style="--h:${Math.max(h.score, 8)}%" title="${esc(`${h.time} · ${TONE[h.tone]} ${h.score}점 · ${h.why.map((w) => w.text).join(', ')}`)}"><b>${h.score}</b></span>`).join('')}</div></div>`;
-}
-const ticks = () => {
-  const t = [];
-  for (let h = AX[0]; h <= AX[1]; h += 2) t.push(`<span style="left:${pct(h)}%">${h === 13 ? '오후 1' : num(h)}</span>`);
-  return `<div class="crow cx" aria-hidden="true"><span class="cname"></span><div class="cticks">${t.join('')}</div></div>`;
-};
-const bestWorst = (hrs, id) => {
-  const sorted = [...hrs].sort((a, b) => b.score - a.score);
-  const good = sorted.filter((h) => h.tone === 'good').slice(0, 2), care = sorted.filter((h) => h.tone === 'care').reverse().slice(0, 2);
-  const list = (xs) => xs.map((h) => esc(h.time)).join(', ') || '없음';
-  return `<li><b>${esc(people[id].name)}</b><span class="k-good">좋은 시간</span>${list(good)}<span class="k-care">조심</span>${list(care)}</li>`;
-};
-
-function scoreCard(r) {
-  return `<section class="card scores"><h3>오늘 점수</h3>
-  <div class="total"><strong>${r.scores.total}</strong><span>${esc(r.scoreNotes?.total ?? '')}</span></div>
-  <ul class="bars">${SCORE_LABELS.map(([k, l]) => `<li><span class="bl">${l}</span><span class="bar" role="img" aria-label="${l} ${r.scores[k]}점"><i style="width:${r.scores[k]}%"></i></span><span class="bv">${r.scores[k]}</span>${r.scoreNotes?.[k] ? `<span class="bn">${esc(r.scoreNotes[k])}</span>` : ''}</li>`).join('')}</ul>
-</section>`;
+// 두 사람의 흐름 그래프: 데이터만 심어 두고 그림은 페이지 스크립트가 폭에 맞춰 그린다
+function flow(hrsBy) {
+  const series = IDS.map((id) => ({ id, name: people[id].name, pts: hrsBy[id].map((h) => ({ s: h.s, e: h.e, time: h.time, score: h.score, tone: h.tone })) }));
+  const summary = IDS.map((id) => `${people[id].name} 좋은 시간 ${goodTimes(hrsBy[id]).map((h) => h.time).join(', ') || '없음'}, 조심 ${careTimes(hrsBy[id]).map((h) => h.time).join(', ') || '없음'}`).join('. ');
+  const chips = (id) => {
+    const g = goodTimes(hrsBy[id]), c = careTimes(hrsBy[id]);
+    return `<li><span class="sw s-${id}"></span><b>${esc(people[id].name)}</b>${g.map((h) => `<span class="chip c-good">${icon('star')}${esc(h.time)}</span>`).join('')}${c.map((h) => `<span class="chip c-care">${esc(h.time)}</span>`).join('')}</li>`;
+  };
+  return `<figure class="flow card">
+  <figcaption><span class="cap">오늘의 흐름</span><span class="legend">${IDS.map((id) => `<span><i class="sw s-${id}"></i>${esc(people[id].name)}</span>`).join('')}</span></figcaption>
+  <div class="plot" role="img" aria-label="${esc(`시간대별 점수. ${summary}`)}" data-series="${esc(JSON.stringify(series))}"><svg></svg><div class="tip" hidden></div></div>
+  <ul class="when">${IDS.map(chips).join('')}</ul>
+</figure>`;
 }
 
-function timeCard(rows, legacy) {
-  return `<section class="card times"><h3>시간표</h3>
-  <ol class="tlist">${rows.map((x) => `<li class="t-${esc(x.tone)}"><span class="tm">${esc(x.time)}</span><span class="tg">${TONE[x.tone] ?? ''}${x.score != null ? ` <small>${x.score}</small>` : ''}</span><span class="tn">${esc(x.note)}</span></li>`).join('')}</ol>
-  ${legacy ? '<p class="fine">이 날은 예전 방식으로 쓴 글이라, 위 그래프(새 계산)와 시간표 색이 다를 수 있어.</p>' : ''}
+function statGrid(r) {
+  return `<ul class="stats">${SCORE_LABELS.map(([k, l]) => `<li><span class="sl">${l}</span><strong>${r.scores[k]}</strong><span class="meter" role="img" aria-label="${l} ${r.scores[k]}점"><i style="width:${r.scores[k]}%"></i></span>${r.scoreNotes?.[k] ? `<span class="sn">${esc(r.scoreNotes[k])}</span>` : ''}</li>`).join('')}</ul>`;
+}
+
+function hourList(rows, legacy) {
+  return `<section class="card list"><header class="lh"><h3>시간표</h3><span>오전 7시 → 밤 11시</span></header>
+  <ol class="hours">${rows.map((x) => {
+    const r = parseRange(x.time);
+    return `<li class="t-${esc(x.tone)}"><span class="hc">${r ? num(r[0]) : ''}</span><span class="hb"><b>${esc(x.note)}</b><small>${esc(x.time)} · ${TONE[x.tone] ?? ''}</small></span><span class="hs">${x.score ?? ''}</span></li>`;
+  }).join('')}</ol>
+  ${legacy ? '<p class="fine">이 날은 예전 방식으로 쓴 글이라, 위 그래프(새 계산)와 시간표 결이 다를 수 있어.</p>' : ''}
 </section>`;
 }
 
 const todo = (r) => `<div class="pair">
-  <section class="card do"><h3>오늘 하면 좋은 것</h3><ul class="check">${(r.dos ?? []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-  <section class="card dont"><h3>오늘은 참을 것</h3><ul class="check">${(r.donts ?? []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+  <section class="card tasks do"><h3>오늘 하면 좋은 것</h3><ul>${(r.dos ?? []).map((x) => `<li><span>${esc(x)}</span><i aria-hidden="true"></i></li>`).join('')}</ul></section>
+  <section class="card tasks dont"><h3>오늘은 참을 것</h3><ul>${(r.donts ?? []).map((x) => `<li><span>${esc(x)}</span><i aria-hidden="true"></i></li>`).join('')}</ul></section>
 </div>`;
 
 const topics = (list) => {
   const xs = (list ?? []).filter((s) => !DROP.has(s.title));
   if (!xs.length) return '';
-  return `<div class="topics">${xs.map((s) => `<article class="card topic"><h3>${esc(RENAME[s.title] ?? s.title)}</h3>${s.line ? `<p class="line">${esc(s.line)}</p>` : ''}${paras(s.body)}${
-    (s.tips ?? s.examples)?.length ? `<ul class="tips">${(s.tips ?? s.examples).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</article>`).join('')}</div>`;
+  return `<div class="topics">${xs.map((s) => {
+    const t = RENAME[s.title] ?? s.title;
+    return `<article class="card topic"><header>${icon(t)}<h3>${esc(t)}</h3></header>${s.line ? `<p class="line">${esc(s.line)}</p>` : ''}<div class="tb">${paras(s.body)}</div>${
+      (s.tips ?? s.examples)?.length ? `<ul class="tips">${(s.tips ?? s.examples).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</article>`;
+  }).join('')}</div>`;
 };
 
 function personPanel(id, r, hrs, hidden, latest, version) {
@@ -97,31 +107,41 @@ function personPanel(id, r, hrs, hidden, latest, version) {
   if (v2) hrs.forEach((h, i) => { if (r.timeline[i]?.tone !== h.tone) console.warn(`! ${id} ${h.time}: 글은 ${r.timeline[i]?.tone}, 계산은 ${h.tone}`); });
   const best = r.best ?? pick(r.points, '오늘의 1등'), trap = r.trap ?? pick(r.points, '오늘의 함정');
   return `<div class="panel" data-panel="${id}"${hidden ? ' hidden' : ''}>
-<header class="intro">
-  <p class="who">${esc(people[id].fullName ?? people[id].name)} <span>${esc(people[id].hanja)}</span></p>
-  <h2>${esc(r.nickname ?? r.keywords?.[0] ?? '')}</h2>
-  <p class="lede">${esc(r.summary)}</p>
-  <dl class="flags">${best ? `<div class="f-good"><dt>오늘의 1등</dt><dd>${esc(best)}</dd></div>` : ''}${trap ? `<div class="f-care"><dt>오늘의 함정</dt><dd>${esc(trap)}</dd></div>` : ''}</dl>
+<header class="me">
+  <span class="seal s-${id}" aria-hidden="true">${SEAL[id]}</span>
+  <div><p class="who">${esc(people[id].fullName ?? people[id].name)}</p><h2>${esc(r.nickname ?? r.keywords?.[0] ?? '')}</h2></div>
 </header>
-<div class="duo">${scoreCard(r)}${timeCard(rows, !v2)}</div>
+<section class="card balance">
+  <p class="bl">오늘의 기운</p>
+  <p class="big"><strong>${r.scores.total}</strong><span>/ 100</span></p>
+  ${r.scoreNotes?.total ? `<p class="bn">${esc(r.scoreNotes.total)}</p>` : ''}
+  ${statGrid(r)}
+</section>
+<p class="lede">${esc(r.summary)}</p>
+<div class="flags">${best ? `<div class="f-good"><span>${icon('star')}오늘의 1등</span><p>${esc(best)}</p></div>` : ''}${trap ? `<div class="f-care"><span>오늘의 함정</span><p>${esc(trap)}</p></div>` : ''}</div>
 ${latest ? `<!--REGEN:${id}-->` : ''}
+${hourList(rows, !v2)}
 ${todo(r)}
 ${topics(r.sections)}
-${r.caution ? `<p class="caution"><b>딱 하나만 조심</b>${esc(r.caution)}</p>` : ''}
+${r.caution ? `<p class="omen"><b>딱 하나만 조심</b>${esc(r.caution)}</p>` : ''}
 </div>`;
 }
 
 function couplePanel(c) {
   return `<div class="panel" data-panel="couple" hidden>
-<header class="intro">
-  <p class="who">김영지 · 전신혁 <span>부부</span></p>
-  <h2>${esc(c.nickname ?? '오늘 두 사람')}</h2>
-  <p class="lede">${esc(c.summary)}</p>
+<header class="me">
+  <span class="seal s-couple" aria-hidden="true">榮伸</span>
+  <div><p class="who">김영지 · 전신혁</p><h2>${esc(c.nickname ?? '오늘 두 사람')}</h2></div>
 </header>
-<section class="card scores couple-score"><h3>오늘 부부 점수</h3><div class="total"><strong>${c.score}</strong><span>${esc(c.scoreNote ?? '')}</span></div></section>
+<section class="card balance">
+  <p class="bl">오늘 부부의 기운</p>
+  <p class="big"><strong>${c.score}</strong><span>/ 100</span></p>
+  ${c.scoreNote ? `<p class="bn">${esc(c.scoreNote)}</p>` : ''}
+</section>
+<p class="lede">${esc(c.summary)}</p>
 ${todo(c)}
 ${topics(c.sections)}
-${c.tip ? `<p class="caution"><b>오늘의 한마디</b>${esc(c.tip)}</p>` : ''}
+${c.tip ? `<p class="omen"><b>오늘의 한마디</b>${esc(c.tip)}</p>` : ''}
 </div>`;
 }
 
@@ -133,7 +153,7 @@ function whyBlock(f, hrsBy) {
     const rel = t.relations.filter((x) => x.from.startsWith('일진')).map((x) => `${x.type} ${x.note} (${x.with})`);
     return `<li><b>${esc(people[id].name)}</b> 오늘 일진 ${esc(t.day.stemGod)}·${esc(t.day.branchGod)}, 12운성 ${esc(t.day.stage)}${rel.length ? ` · ${esc(rel.join(' · '))}` : ''}${t.voidDay ? ' · 공망일' : ''}</li>`;
   };
-  return `<details class="whybox"><summary>시간 점수는 어떻게 나왔어? <span>계산 근거 보기</span></summary>
+  return `<details class="card whybox"><summary>시간 점수는 어떻게 나왔어? <span>계산 근거</span></summary>
   <p class="fine">그날 바뀌는 기운(오늘 기운과의 관계, 오늘의 귀인, 오늘 헛도는 시간, 두 시간마다 바뀌는 하늘 기운)을 크게, ‘늘’ 표시가 붙은 타고난 자리와의 관계는 작게 반영해서 매일 새로 계산해.</p>
   ${IDS.map(person).join('')}
   <p class="fine tech-h">전문 용어로</p>
@@ -146,30 +166,25 @@ function dayView(date, i) {
   const [, m, d] = date.split('-');
   const hrsBy = Object.fromEntries(IDS.map((id) => [id, hoursOf(f, id)]));
   const title = r.title ?? r.headline, sub = r.title ? r.headline : '';
-  const tile = (key, name, score, nick) => `<button type="button" class="tile" data-go="${key}"><span class="tn">${esc(name)}</span><strong>${score}</strong><span class="tk">${esc(nick ?? '')}</span></button>`;
+  const card = (key, name, score, nick, extra) => `<button type="button" class="pc pc-${key}" data-go="${key}"><span class="pn">${esc(name)}</span><strong>${score}</strong><span class="pk">${esc(nick ?? '')}</span>${extra ? `<span class="px">${esc(extra)}</span>` : ''}</button>`;
+  const bestOf = (id) => { const g = goodTimes(hrsBy[id], 1)[0]; return g ? `✦ ${g.time}` : ''; };
   return `<article class="day" data-date="${date}"${i ? ' hidden' : ''}>
 <section class="hero band"><div class="in">
-  <p class="dl">${+m}월 ${+d}일 ${esc(f.weekday)} <span>${esc(f.today.day.ko)}일 · ${esc(f.solarTerm)} 무렵</span></p>
+  <div class="orb" aria-hidden="true"><i class="o-ring"></i><i class="o-ring o2"></i><i class="o-core"></i><i class="o-swirl"></i><i class="o-shine"></i><span class="o-gz">${esc(f.today.day.stem + f.today.day.branch)}</span></div>
+  <p class="dl">${+m}월 ${+d}일 ${esc(f.weekday)} · ${esc(f.today.day.ko)}일</p>
   <h1 class="${r.title ? '' : 'long'}">${esc(title)}</h1>
   ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
-  <div class="tiles">
-    ${tile('yeongji', '영지', r.people.yeongji.scores.total, r.people.yeongji.nickname ?? r.people.yeongji.keywords?.[0])}
-    ${tile('shinhyuk', '신혁', r.people.shinhyuk.scores.total, r.people.shinhyuk.nickname ?? r.people.shinhyuk.keywords?.[0])}
-    ${tile('couple', '부부', r.couple.score, r.couple.nickname ?? '')}
+  <div class="pcs">
+    ${card('yeongji', '영지', r.people.yeongji.scores.total, r.people.yeongji.nickname ?? r.people.yeongji.keywords?.[0], bestOf('yeongji'))}
+    ${card('couple', '부부', r.couple.score, r.couple.nickname ?? '', '')}
+    ${card('shinhyuk', '신혁', r.people.shinhyuk.scores.total, r.people.shinhyuk.nickname ?? r.people.shinhyuk.keywords?.[0], bestOf('shinhyuk'))}
   </div>
-  <figure class="chart">
-    <figcaption>오늘 시간대별 기운 <span>막대가 높을수록 좋은 시간</span></figcaption>
-    <div class="cplot">${chart(hrsBy.yeongji, 'yeongji')}${chart(hrsBy.shinhyuk, 'shinhyuk')}${ticks()}<i class="ax-now" hidden></i></div>
-    <ul class="bw">${IDS.map((id) => bestWorst(hrsBy[id], id)).join('')}</ul>
-  </figure>
+</div></section>
+<section class="band flowband"><div class="in">
+  ${flow(hrsBy)}
   ${r.dayNote ? `<p class="note">${esc(r.dayNote)}</p>` : ''}
 </div></section>
-<section class="main band"><div class="in">
-<nav class="tabs" role="tablist" aria-label="누구의 운세">
-  <button role="tab" data-tab="yeongji" aria-selected="true">영지 <small>${r.people.yeongji.scores.total}</small></button>
-  <button role="tab" data-tab="shinhyuk" aria-selected="false">신혁 <small>${r.people.shinhyuk.scores.total}</small></button>
-  <button role="tab" data-tab="couple" aria-selected="false">부부 <small>${r.couple.score}</small></button>
-</nav>
+<section class="band main"><div class="in">
 ${personPanel('yeongji', r.people.yeongji, hrsBy.yeongji, false, !i, r.version)}
 ${personPanel('shinhyuk', r.people.shinhyuk, hrsBy.shinhyuk, true, !i, r.version)}
 ${couplePanel(r.couple)}
@@ -180,10 +195,13 @@ ${whyBlock(f, hrsBy)}
 
 function regenBlock(id) {
   const nm = people[id].name;
+  const ex = ['10시 팀 회의 발표', '오후 3시까지 보고서 마감', '저녁에 친구 약속', '퇴근하고 운동', '주말 장보기'];
   return `<section class="card regen" data-who="${id}" hidden>
-  <h3>내 일정 넣고 다시 뽑기</h3>
-  <p class="fine">${esc(nm)}의 오늘 할 일, 약속, 고민을 적으면 오늘 시간표에 맞춰 언제 뭘 하면 좋을지 새로 짜 줘.</p>
-  <textarea id="regen-${id}" rows="4" maxlength="1200" aria-label="${esc(nm)}의 오늘 할 일과 상황" placeholder="예) 10시 팀 회의 발표, 오후 3시까지 보고서 마감, 저녁엔 친구 생일 약속."></textarea>
+  <div class="rg-orb" aria-hidden="true"></div>
+  <h3>${esc(nm)}, 오늘 뭐 해?</h3>
+  <p class="fine">할 일이나 약속을 적으면 오늘 시간표에 맞춰 언제 뭘 하면 좋을지 다시 짜 줘.</p>
+  <textarea id="regen-${id}" rows="3" maxlength="1200" aria-label="${esc(nm)}의 오늘 할 일과 상황" placeholder="오늘 할 일을 적어 줘…"></textarea>
+  <div class="sugg">${ex.map((x) => `<button type="button" class="sg">${esc(x)}</button>`).join('')}</div>
   <div class="regen-actions"><button type="button" class="btn regen-go">내 일정으로 다시 뽑기</button><span class="regen-status" role="status" aria-live="polite"></span></div>
   <p class="fine">적은 내용과 결과는 저장돼서 이 페이지를 여는 사람(영지·신혁)에게 같이 보여.</p>
   <div class="regen-out" hidden></div>
@@ -205,8 +223,12 @@ function regenData() {
     people: { yeongji: one('yeongji'), shinhyuk: one('shinhyuk') } };
 }
 
+const WD = '일월화수목금토';
 const template = fs.readFileSync(path.join(ROOT, 'scripts/template.html'), 'utf8');
-const dateNav = `<nav class="dates scroll" aria-label="날짜">${dates.map((d, i) => `<button type="button" data-date="${d}" aria-pressed="${i === 0}">${+d.slice(5, 7)}.${+d.slice(8)}${i === 0 ? ' <small>오늘</small>' : ''}</button>`).join('')}</nav>`;
+const dateNav = `<nav class="dates scroll" aria-label="날짜">${dates.map((d, i) => {
+  const wd = WD[new Date(`${d}T00:00:00Z`).getUTCDay()];
+  return `<button type="button" data-date="${d}" aria-pressed="${i === 0}" aria-label="${+d.slice(5, 7)}월 ${+d.slice(8)}일"><small>${i === 0 ? '오늘' : wd}</small><b>${+d.slice(8)}</b></button>`;
+}).join('')}</nav>`;
 const fill = (withRegen) => template
   .replace('{{DATENAV}}', dateNav)
   .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : ''))
@@ -218,7 +240,7 @@ const body = fill(true);
 fs.mkdirSync(path.join(ROOT, 'site'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'site/unse.html'), body);
 
-// 2) GitHub Pages 용 (docs/index.html) — 다시 뽑기는 Claude 페이지 안내만
+// 2) GitHub Pages 용 (docs/index.html)
 const head = '<!doctype html>\n<html lang="ko">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="robots" content="noindex, nofollow">\n<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n';
 fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'docs/index.html'), head + fill(false) + '</html>\n');
