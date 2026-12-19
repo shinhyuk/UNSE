@@ -1,6 +1,6 @@
-# 매일 아침 운세 갱신 절차
+# 매일 운세 갱신 절차
 
-영지(榮地)와 신혁(伸爀)의 운세 페이지를 매일 한국 시간 오전 6시 전에 새로 쓴다.
+영지(榮地)와 신혁(伸爀)의 운세 페이지를 매일 한국 시간 자정(0시)에 새로 쓴다.
 
 1. `git fetch origin claude/relaxed-cerf-ves498 && git checkout claude/relaxed-cerf-ves498 && git pull origin claude/relaxed-cerf-ves498`
 2. `node scripts/saju.mjs` — 한국 시간 기준 오늘 날짜의 `data/facts/YYYY-MM-DD.json` 을 만든다.

@@ -1,5 +1,5 @@
 # 운세 페이지를 빌드해서 GitHub Pages 에 올린다.
-# 매일 아침 운세가 커밋되어 푸시될 때마다, 또는 Actions 탭에서 직접 실행할 때 돈다.
+# 매일 자정 운세가 커밋되어 푸시될 때마다, 또는 Actions 탭에서 직접 실행할 때 돈다.
 name: Deploy Pages
 
 on:
@@ -12,10 +12,10 @@ on:
       - 'scripts/**'
       - 'docs/**'
       - '.github/workflows/pages.yml'
-  # 푸시로 시작된 배포가 GitHub 쪽에서 멈췄을 때를 대비한 안전망 (한국 시간 06:10, 08:10)
+  # 푸시로 시작된 배포가 GitHub 쪽에서 멈췄을 때를 대비한 안전망 (한국 시간 00:20, 02:20)
   schedule:
-    - cron: '10 21 * * *'
-    - cron: '10 23 * * *'
+    - cron: '20 15 * * *'
+    - cron: '20 17 * * *'
   workflow_dispatch:
 
 permissions:
