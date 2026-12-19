@@ -25,6 +25,13 @@ const ICON = {
   star: '<path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/>',
 };
 const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] ?? ICON.star}</svg>`;
+// 빛살 무늬: 끝으로 갈수록 가늘어지는 빛줄기 12개, 길이는 조금씩 다르게 (중심 -100..100)
+const SPARK = [96, 76, 90, 70, 94, 80, 86, 72, 96, 78, 88, 74].map((len, i) => {
+  const a = ((i * 30 + (i % 2 ? 5 : -3)) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  const P = (r, w) => `${(r * c - w * s).toFixed(1)},${(r * s + w * c).toFixed(1)}`;
+  return `M${P(12, -7.5)} L${P(len, -2.6)} A2.6 2.6 0 0 1 ${P(len, 2.6)} L${P(12, 7.5)} Z`;
+}).join(' ');
+const spark = (cls) => `<svg class="${cls}" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg>`;
 
 // 시간 문자열 ↔ 숫자
 const PM = new Set(['오후', '저녁', '밤']);
@@ -166,11 +173,11 @@ function dayView(date, i) {
   const [, m, d] = date.split('-');
   const hrsBy = Object.fromEntries(IDS.map((id) => [id, hoursOf(f, id)]));
   const title = r.title ?? r.headline, sub = r.title ? r.headline : '';
-  const card = (key, name, score, nick, extra) => `<button type="button" class="pc pc-${key}" data-go="${key}"><span class="pn">${esc(name)}</span><strong>${score}</strong><span class="pk">${esc(nick ?? '')}</span>${extra ? `<span class="px">${esc(extra)}</span>` : ''}</button>`;
+  const card = (key, name, score, nick, extra) => `<button type="button" class="pc pc-${key}" data-go="${key}"><span class="pn">${esc(name)}</span><strong>${score}</strong><span class="pk">${esc(nick ?? '')}</span>${extra ? `<span class="px">${esc(extra)}</span>` : ''}${key === 'couple' ? spark('pc-spark') : ''}</button>`;
   const bestOf = (id) => { const g = goodTimes(hrsBy[id], 1)[0]; return g ? `✦ ${g.time}` : ''; };
   return `<article class="day" data-date="${date}"${i ? ' hidden' : ''}>
 <section class="hero band"><div class="in">
-  <div class="orb" aria-hidden="true"><i class="o-ring"></i><i class="o-ring o2"></i><i class="o-core"></i><i class="o-swirl"></i><i class="o-shine"></i><span class="o-gz">${esc(f.today.day.stem + f.today.day.branch)}</span></div>
+  <div class="orb" aria-hidden="true">${spark('rays')}<span class="o-gz">${esc(f.today.day.stem + f.today.day.branch)}</span></div>
   <p class="dl">${+m}월 ${+d}일 ${esc(f.weekday)} · ${esc(f.today.day.ko)}일</p>
   <h1 class="${r.title ? '' : 'long'}">${esc(title)}</h1>
   ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
@@ -197,7 +204,7 @@ function regenBlock(id) {
   const nm = people[id].name;
   const ex = ['10시 팀 회의 발표', '오후 3시까지 보고서 마감', '저녁에 친구 약속', '퇴근하고 운동', '주말 장보기'];
   return `<section class="card regen" data-who="${id}" hidden>
-  <div class="rg-orb" aria-hidden="true"></div>
+  ${spark('rg-orb')}
   <h3>${esc(nm)}, 오늘 뭐 해?</h3>
   <p class="fine">할 일이나 약속을 적으면 오늘 시간표에 맞춰 언제 뭘 하면 좋을지 다시 짜 줘.</p>
   <textarea id="regen-${id}" rows="3" maxlength="1200" aria-label="${esc(nm)}의 오늘 할 일과 상황" placeholder="오늘 할 일을 적어 줘…"></textarea>
@@ -230,6 +237,7 @@ const dateNav = `<nav class="dates scroll" aria-label="날짜">${dates.map((d, i
   return `<button type="button" data-date="${d}" aria-pressed="${i === 0}" aria-label="${+d.slice(5, 7)}월 ${+d.slice(8)}일"><small>${i === 0 ? '오늘' : wd}</small><b>${+d.slice(8)}</b></button>`;
 }).join('')}</nav>`;
 const fill = (withRegen) => template
+  .replace('{{SPARK}}', SPARK)
   .replace('{{DATENAV}}', dateNav)
   .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : ''))
   .replace('{{REGENDATA}}', () => withRegen ? `<script type="application/json" id="regen-data">${JSON.stringify(regenData()).replace(/</g, '\\u003c')}</script>` : '')
