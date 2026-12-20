@@ -5,9 +5,9 @@
 <meta name="robots" content="noindex, nofollow">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>영지와 신혁의 운세</title>
-<meta name="claude:search" content="김영지·전신혁 부부의 하루 운세를 매일 아침 새로 쓰는 페이지. 아이보리 바탕에 테라코타 빛살 무늬, 세리프 제목, 세 사람 점수 카드, 두 사람의 시간대별 흐름 그래프가 있고, 아래쪽 떠 있는 탭으로 영지·신혁·부부별 점수, 시간표, 할 일과 참을 일, 회사·돈·부부·건강 카드를 본다. 사주 풀이, 오늘의 운세, 차분한 에디토리얼 앱 같은 페이지.">
+<meta name="claude:search" content="김영지·전신혁 부부의 하루 운세를 매일 아침 새로 쓰는 페이지. 아이보리 바탕에 테라코타 빛살 무늬, 세리프 제목, 영지·부부·신혁의 SS·S·A·B·C·D 등급 배지 카드와 분야별 등급, 두 사람의 시간대별 흐름 그래프가 있고, 아래쪽 떠 있는 탭으로 영지·신혁·부부별 점수, 시간표, 할 일과 참을 일, 회사·돈·부부·건강 카드를 본다. 사주 풀이, 오늘의 운세, 차분한 에디토리얼 앱 같은 페이지.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* 아이보리 바탕 + 테라코타 빛살. 빛살 → 점수 카드 → 흐름 그래프 → 사람별 카드. 아래에 떠 있는 탭. 테마와 상관없이 늘 밝게. */
 :root, :root[data-theme="light"], :root[data-theme="dark"] {
@@ -63,20 +63,45 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero h1 { font-size: clamp(30px, 6vw, 48px); letter-spacing: -0.02em; line-height: 1.22; max-width: 14em }
 .hero h1.long { font-size: clamp(21px, 3.4vw, 28px); max-width: 26em; line-height: 1.4 }
 .sub { font-size: clamp(15.5px, 2vw, 17.5px); color: var(--ink2); max-width: 34em; text-wrap: balance }
-.pcs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; text-align: left }
-.pc { position: relative; overflow: hidden; border-radius: 20px; padding: 14px 15px 15px; min-height: 150px; display: flex; flex-direction: column; gap: 2px; text-align: left;
+.pcs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; text-align: left }
+.pc { position: relative; overflow: hidden; border-radius: 20px; padding: 14px 14px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
   background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s }
 .pc:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(20, 20, 19, .05), 0 14px 30px rgba(20, 20, 19, .09) }
-.pn { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: var(--ink2) }
+.pc-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px }
+.pn { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--ink) }
 .pn::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--s-yeongji); flex: none }
 .pc-shinhyuk .pn::before { background: var(--s-shinhyuk) }
-.pc strong { font: 600 clamp(36px, 6.4vw, 50px)/1.05 var(--serif); color: var(--ink); margin-top: 6px; letter-spacing: -0.02em }
-.pk { position: relative; font-size: 13.5px; line-height: 1.4; color: var(--ink2); margin-top: auto; padding-top: 8px }
-.px { font-size: 12.5px; color: var(--muted) }
+.psc { font: 600 15px/1 var(--serif); color: var(--muted) }
+.pk { position: relative; font-size: 13.5px; line-height: 1.4; color: var(--ink2); min-height: 2.8em }
+.pgs { position: relative; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-top: 12px; border-top: 1px dashed var(--line2) }
+.pg { display: flex; flex-direction: column; align-items: center; gap: 5px }
+.pg i { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap }
 .pc-couple { background: var(--clay-d); border-color: var(--clay-d); color: #fff }
-.pc-couple .pn, .pc-couple strong, .pc-couple .pk { color: #fff }
+.pc-couple .pn, .pc-couple .pk { color: #fff }
+.pc-couple .psc, .pc-couple .pg i { color: rgba(255, 255, 255, .85) }
+.pc-couple .pgs { border-top-color: rgba(255, 255, 255, .35) }
 .pc-couple .pn::before { background: #fff }
-.pc-spark { position: absolute; right: -26px; bottom: -26px; width: 104px; height: 104px; color: rgba(255, 255, 255, .16) }
+.pc-spark { position: absolute; right: -30px; top: 40px; width: 120px; height: 120px; color: rgba(255, 255, 255, .13) }
+
+/* 등급 배지: 모서리를 깎은 카드 틀 + 두꺼운 테두리 글자 */
+.gr { --w: 64px; --cut: polygon(14% 0, 86% 0, 100% 11%, 100% 89%, 86% 100%, 14% 100%, 0 89%, 0 11%); position: relative; flex: none; display: grid; place-items: center; width: var(--w); aspect-ratio: .84;
+  clip-path: var(--cut); background: var(--gf); filter: drop-shadow(0 2px 0 rgba(20, 20, 19, .18)) }
+.gr::before, .gr::after { content: ''; position: absolute; clip-path: var(--cut) }
+.gr::before { inset: calc(var(--w) * .06); background: var(--gp) }
+.gr::after { inset: calc(var(--w) * .15); background: linear-gradient(165deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), var(--gi); box-shadow: inset 0 0 0 calc(var(--w) * .025) var(--gf) }
+.gr b { position: relative; z-index: 1; font: 400 calc(var(--w) * .58)/1 'Archivo Black', 'Arial Black', sans-serif; color: var(--gl); -webkit-text-stroke: calc(var(--w) * .07) var(--gf); paint-order: stroke fill; letter-spacing: -0.04em; margin-top: calc(var(--w) * .04) }
+.g-ss b { font-size: calc(var(--w) * .42) }
+.gr.lg { --w: clamp(76px, 15vw, 104px) } .gr.md { --w: 58px } .gr.sm { --w: 34px } .gr.xs { --w: 24px }
+.gr.sm, .gr.xs { filter: none }
+.gr.xs b { -webkit-text-stroke-width: 2.4px }
+.g-ss { --gf: #4b2366; --gp: #e9d8f5; --gi: linear-gradient(135deg, #ffd1ec, #fff1a8 50%, #bfeeff); --gl: #ff5fa8 }
+.g-s { --gf: #5e5212; --gp: #ece5b0; --gi: #dcd38a; --gl: #ffdc2e }
+.g-a { --gf: #7a2e18; --gp: #f5d4c4; --gi: #ebb69c; --gl: #ff7b47 }
+.g-b { --gf: #1d3d6b; --gp: #cfe0f4; --gi: #a9c6ea; --gl: #5c9ff2 }
+.g-c { --gf: #245744; --gp: #c6e7d5; --gi: #a2d6bb; --gl: #5fd09f }
+.g-d { --gf: #474743; --gp: #e2e0d8; --gi: #c9c7be; --gl: #a8a69d }
+.big .gr { margin-right: 6px; align-self: center }
+.sv { display: flex; align-items: center; gap: 7px }
 
 /* 흐름 그래프 */
 .flowband { padding-block: 4px 8px }
@@ -253,7 +278,10 @@ footer .in { border-top: 1px solid var(--line); padding-top: 16px; display: flex
 footer ul { margin: 0; padding-left: 1.2em }
 
 @media (max-width: 640px) {
-  .pcs { gap: 7px } .pc { padding: 12px 11px 12px; min-height: 132px; border-radius: 18px } .pk { font-size: 13px } .px { display: none }
+  .pcs { grid-template-columns: minmax(0, 1fr); gap: 10px }
+  .pc { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "b t" "b k" "g g"; align-items: center; gap: 4px 14px; text-align: left; padding: 14px 16px }
+  .pc .gr.lg { grid-area: b; --w: 74px } .pc-top { grid-area: t } .pk { grid-area: k; min-height: 0 } .pgs { grid-area: g; margin-top: 8px }
+  .pc-spark { top: auto; bottom: -34px }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .card { padding: 16px; border-radius: 20px } .list { padding: 14px 14px 6px }
   .topics { grid-template-columns: minmax(0, 1fr) }
@@ -276,9 +304,21 @@ footer ul { margin: 0; padding-left: 1.2em }
   <h1 class="">회사에선 쌩쌩, 집에선 살살</h1>
   <p class="sub">기운 꽉 찬 월요일이라 일은 술술 풀리는데, 집 자리가 흔들리는 날이야. 힘은 회사에서 다 쓰고, 집에선 말 살살!</p>
   <div class="pcs">
-    <button type="button" class="pc pc-yeongji" data-go="yeongji"><span class="pn">영지</span><strong>72</strong><span class="pk">월요일인데 왜 쌩쌩해?</span><span class="px">✦ 오전 11–오후 1시</span></button>
-    <button type="button" class="pc pc-couple" data-go="couple"><span class="pn">부부</span><strong>64</strong><span class="pk">회사에서 다 쓰고 오는 월요일</span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
-    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk"><span class="pn">신혁</span><strong>68</strong><span class="pk">오후 5시에 시동 거는 남자</span><span class="px">✦ 오후 5–7시</span></button>
+    <button type="button" class="pc pc-yeongji" data-go="yeongji">
+    <span class="pc-top"><span class="pn">영지</span><span class="psc">72점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">월요일인데 왜 쌩쌩해?</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>돈</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>회사</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>건강</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span></span></button>
+    <button type="button" class="pc pc-couple" data-go="couple">
+    <span class="pc-top"><span class="pn">부부</span><span class="psc">64점</span></span>
+    <span class="gr g-b lg" role="img" aria-label="B등급"><b>B</b></span>
+    <span class="pk">회사에서 다 쓰고 오는 월요일</span>
+    <span class="pgs"><span class="pg"><i>둘 사이</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>영지 마음</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>신혁 마음</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span><span class="pg"><i>같이 시간</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
+    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk">
+    <span class="pc-top"><span class="pn">신혁</span><span class="psc">68점</span></span>
+    <span class="gr g-b lg" role="img" aria-label="B등급"><b>B</b></span>
+    <span class="pk">오후 5시에 시동 거는 남자</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span><span class="pg"><i>돈</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>회사</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>건강</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span></button>
   </div>
 </div></section>
 <section class="band flowband"><div class="in">
@@ -297,9 +337,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>72</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong><span>/ 100</span></p>
   <p class="bn">낮엔 쌩쌩, 밤엔 예민</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>60</strong><span class="meter" role="img" aria-label="부부 60점"><i style="width:60%"></i></span><span class="sn">배우자 자리랑 정면충돌. 말 살살</span></li><li><span class="sl">돈</span><strong>68</strong><span class="meter" role="img" aria-label="돈 68점"><i style="width:68%"></i></span><span class="sn">돈 자리랑 손잡음. 근데 한턱 주의</span></li><li><span class="sl">회사</span><strong>78</strong><span class="meter" role="img" aria-label="회사 78점"><i style="width:78%"></i></span><span class="sn">기운 꽉 참. 밀린 일 쳐내기</span></li><li><span class="sl">건강</span><strong>74</strong><span class="meter" role="img" aria-label="건강 74점"><i style="width:74%"></i></span><span class="sn">에너지 충분. 저녁만 일찍 쉬기</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>60</strong></span><span class="meter" role="img" aria-label="부부 60점"><i style="width:60%"></i></span><span class="sn">배우자 자리랑 정면충돌. 말 살살</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>68</strong></span><span class="meter" role="img" aria-label="돈 68점"><i style="width:68%"></i></span><span class="sn">돈 자리랑 손잡음. 근데 한턱 주의</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>78</strong></span><span class="meter" role="img" aria-label="회사 78점"><i style="width:78%"></i></span><span class="sn">기운 꽉 참. 밀린 일 쳐내기</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>74</strong></span><span class="meter" role="img" aria-label="건강 74점"><i style="width:74%"></i></span><span class="sn">에너지 충분. 저녁만 일찍 쉬기</span></li></ul>
 </section>
 <p class="lede">영지야, 오늘 기운이 꽉 차서 월요일인데도 일이 손에 착 붙어. 게다가 오늘 불이 네 9월 &#39;돈 자리&#39;랑 손잡았어. 근데 옆에서 같이 쓰자는 불도 같이 와서, 점심값·커피값이 슬금슬금 나갈 수 있어 ㅋㅋ 낮 11시–1시가 오늘 최고!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>회사 일. 손이 빨라서 밀린 거 처리하기 딱</p></div><div class="f-care"><span>오늘의 함정</span><p>밤 9–11시 신혁이랑 별것 아닌 걸로 티격태격</p></div></div>
@@ -322,9 +362,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>68</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-b md" role="img" aria-label="B등급"><b>B</b></span><strong>68</strong><span>/ 100</span></p>
   <p class="bn">아침 흐림, 저녁 5시 쨍</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>56</strong><span class="meter" role="img" aria-label="부부 56점"><i style="width:56%"></i></span><span class="sn">배우자 자리랑 정면충돌. 밤 조심</span></li><li><span class="sl">돈</span><strong>62</strong><span class="meter" role="img" aria-label="돈 62점"><i style="width:62%"></i></span><span class="sn">같이 쓰자는 불. 한턱 금지</span></li><li><span class="sl">회사</span><strong>74</strong><span class="meter" role="img" aria-label="회사 74점"><i style="width:74%"></i></span><span class="sn">1월 자리랑 손잡음. 일 술술</span></li><li><span class="sl">건강</span><strong>64</strong><span class="meter" role="img" aria-label="건강 64점"><i style="width:64%"></i></span><span class="sn">아침 몸이 무거워. 밤 일찍 자기</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-c xs" role="img" aria-label="C등급"><b>C</b></span><strong>56</strong></span><span class="meter" role="img" aria-label="부부 56점"><i style="width:56%"></i></span><span class="sn">배우자 자리랑 정면충돌. 밤 조심</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>62</strong></span><span class="meter" role="img" aria-label="돈 62점"><i style="width:62%"></i></span><span class="sn">같이 쓰자는 불. 한턱 금지</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>74</strong></span><span class="meter" role="img" aria-label="회사 74점"><i style="width:74%"></i></span><span class="sn">1월 자리랑 손잡음. 일 술술</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>64</strong></span><span class="meter" role="img" aria-label="건강 64점"><i style="width:64%"></i></span><span class="sn">아침 몸이 무거워. 밤 일찍 자기</span></li></ul>
 </section>
 <p class="lede">신혁아, 오늘 불이 네 1월 자리랑 새벽 2시 자리 둘 다랑 손잡았어. 일이 술술 엮이는 날이야. 근데 아침 7–9시는 말이 먼저 튀어나오는 시간이라 출근길 조심 ㅋㅋ 오늘 최고는 오후 5–7시. 막판 몰아치기가 통해!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>오후 5–7시 마무리. 퇴근 전 몰아치기 성공</p></div><div class="f-care"><span>오늘의 함정</span><p>오전 7–9시 출근길 말실수, 밤 9–11시 부부 티격태격</p></div></div>
@@ -347,7 +387,7 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘 부부의 기운</p>
-  <p class="big"><strong>64</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-b md" role="img" aria-label="B등급"><b>B</b></span><strong>64</strong><span>/ 100</span></p>
   <p class="bn">저녁 7시 전엔 80점, 밤 9시 넘으면 40점</p>
 </section>
 <p class="lede">오늘 불이 둘의 배우자 자리랑 정면으로 부딪히는 날이야. 둘 다 기운이 넘치는데, 그게 집에서 터지면 티격태격 ㅋㅋ 낮에 회사에서 에너지를 다 쓰고, 밤엔 각자 조용히 쉬는 게 오늘의 정답이야.</p>
@@ -373,9 +413,21 @@ footer ul { margin: 0; padding-left: 1.2em }
   <h1 class="">다섯 시 반짝, 일곱 시 조심</h1>
   <p class="sub">젖은 흙더미 같은 일요일이라 말은 술술 나오고 기운은 쏙 빠져. 오후 5–7시에 몰아서 놀고, 7시부터는 조용히 충전!</p>
   <div class="pcs">
-    <button type="button" class="pc pc-yeongji" data-go="yeongji"><span class="pn">영지</span><strong>70</strong><span class="pk">돈 정리 요정, 저녁엔 방전</span><span class="px">✦ 오후 5–7시</span></button>
-    <button type="button" class="pc pc-couple" data-go="couple"><span class="pn">부부</span><strong>72</strong><span class="pk">다섯 시 데이트, 일곱 시 휴전</span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
-    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk"><span class="pn">신혁</span><strong>66</strong><span class="pk">다섯 시의 남자</span><span class="px">✦ 오후 5–7시</span></button>
+    <button type="button" class="pc pc-yeongji" data-go="yeongji">
+    <span class="pc-top"><span class="pn">영지</span><span class="psc">70점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">돈 정리 요정, 저녁엔 방전</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>돈</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>회사</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>건강</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span></button>
+    <button type="button" class="pc pc-couple" data-go="couple">
+    <span class="pc-top"><span class="pn">부부</span><span class="psc">72점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">다섯 시 데이트, 일곱 시 휴전</span>
+    <span class="pgs"><span class="pg"><i>둘 사이</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>영지 마음</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>신혁 마음</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>같이 시간</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
+    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk">
+    <span class="pc-top"><span class="pn">신혁</span><span class="psc">66점</span></span>
+    <span class="gr g-b lg" role="img" aria-label="B등급"><b>B</b></span>
+    <span class="pk">다섯 시의 남자</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>돈</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>회사</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>건강</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span></button>
   </div>
 </div></section>
 <section class="band flowband"><div class="in">
@@ -394,9 +446,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>70</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong><span>/ 100</span></p>
   <p class="bn">낮엔 쌩쌩, 밤엔 방전</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>64</strong><span class="meter" role="img" aria-label="부부 64점"><i style="width:64%"></i></span><span class="sn">배우자 자리랑 살짝 꽁해지는 날</span></li><li><span class="sl">돈</span><strong>78</strong><span class="meter" role="img" aria-label="돈 78점"><i style="width:78%"></i></span><span class="sn">9월 돈 자리랑 손잡음. 정리 운</span></li><li><span class="sl">회사</span><strong>62</strong><span class="meter" role="img" aria-label="회사 62점"><i style="width:62%"></i></span><span class="sn">일요일. 월요일 할 일 3줄이면 끝</span></li><li><span class="sl">건강</span><strong>66</strong><span class="meter" role="img" aria-label="건강 66점"><i style="width:66%"></i></span><span class="sn">흙이 불을 빨아들여. 일찍 자기</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>64</strong></span><span class="meter" role="img" aria-label="부부 64점"><i style="width:64%"></i></span><span class="sn">배우자 자리랑 살짝 꽁해지는 날</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>78</strong></span><span class="meter" role="img" aria-label="돈 78점"><i style="width:78%"></i></span><span class="sn">9월 돈 자리랑 손잡음. 정리 운</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>62</strong></span><span class="meter" role="img" aria-label="회사 62점"><i style="width:62%"></i></span><span class="sn">일요일. 월요일 할 일 3줄이면 끝</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>66</strong></span><span class="meter" role="img" aria-label="건강 66점"><i style="width:66%"></i></span><span class="sn">흙이 불을 빨아들여. 일찍 자기</span></li></ul>
 </section>
 <p class="lede">영지야, 오늘 흙이 네 9월 &#39;돈 자리&#39;랑 손잡았어. 가계부·카드값 정리하면 술술 풀리는 날이야. 대신 흙이 네 불을 계속 빨아들여서 저녁엔 확 지쳐. 오후 1–7시에 할 거 다 하고, 7시 이후는 눕기 ㅎㅎ</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>돈 정리. 카드값·구독 정리하면 은근 돈 나옴</p></div><div class="f-care"><span>오늘의 함정</span><p>저녁 7–9시 한마디가 서운함으로 번짐</p></div></div>
@@ -419,9 +471,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>66</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-b md" role="img" aria-label="B등급"><b>B</b></span><strong>66</strong><span>/ 100</span></p>
   <p class="bn">아침 흐림, 5시 쨍, 밤 흐림</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>63</strong><span class="meter" role="img" aria-label="부부 63점"><i style="width:63%"></i></span><span class="sn">배우자 자리랑 살짝 꽁해지는 날</span></li><li><span class="sl">돈</span><strong>60</strong><span class="meter" role="img" aria-label="돈 60점"><i style="width:60%"></i></span><span class="sn">계획에 금 가는 날. 큰 결제 보류</span></li><li><span class="sl">회사</span><strong>60</strong><span class="meter" role="img" aria-label="회사 60점"><i style="width:60%"></i></span><span class="sn">일요일. 월요일 걱정은 낮에만</span></li><li><span class="sl">건강</span><strong>64</strong><span class="meter" role="img" aria-label="건강 64점"><i style="width:64%"></i></span><span class="sn">아침 몸이 무거워. 저녁 반신욕</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>63</strong></span><span class="meter" role="img" aria-label="부부 63점"><i style="width:63%"></i></span><span class="sn">배우자 자리랑 살짝 꽁해지는 날</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>60</strong></span><span class="meter" role="img" aria-label="돈 60점"><i style="width:60%"></i></span><span class="sn">계획에 금 가는 날. 큰 결제 보류</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>60</strong></span><span class="meter" role="img" aria-label="회사 60점"><i style="width:60%"></i></span><span class="sn">일요일. 월요일 걱정은 낮에만</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>64</strong></span><span class="meter" role="img" aria-label="건강 64점"><i style="width:64%"></i></span><span class="sn">아침 몸이 무거워. 저녁 반신욕</span></li></ul>
 </section>
 <p class="lede">신혁아, 오늘 흙이 네 1월 자리랑 새벽 2시 자리를 살짝 금 가게 해. 아침이랑 점심엔 계획이 자꾸 어긋날 수 있어. 대신 오후 5–7시는 85점으로 오늘 최고야! 그때 놀고, 7시부터는 조용히 반신욕 ㅎㅎ</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>오후 5–7시. 85점, 오늘의 하이라이트</p></div><div class="f-care"><span>오늘의 함정</span><p>오전 11시–1시 말이 먼저 튀어나옴</p></div></div>
@@ -444,7 +496,7 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘 부부의 기운</p>
-  <p class="big"><strong>72</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong><span>/ 100</span></p>
   <p class="bn">5–7시엔 90점, 7–11시엔 40점</p>
 </section>
 <p class="lede">오늘 흙이 둘의 배우자 자리랑 살짝 꽁해지는 날이야. 그래도 오후 3–7시는 둘 다 초록불이라 같이 장보고 맛있는 저녁 먹기 딱 좋아. 저녁 7–11시는 둘 다 빨간불이니까, 각자 조용히 쉬는 게 서로를 위한 거야 ㅎㅎ</p>
@@ -470,9 +522,21 @@ footer ul { margin: 0; padding-left: 1.2em }
   <h1 class="">뒹굴수록 충전되는 토요일</h1>
   <p class="sub">하늘엔 너네랑 똑같은 촛불, 땅엔 불 잘 붙는 잔가지. 밖보다 집, 큰 계획보다 소소한 취미 ㅋㅋ</p>
   <div class="pcs">
-    <button type="button" class="pc pc-yeongji" data-go="yeongji"><span class="pn">영지</span><strong>78</strong><span class="pk">땔감 풍년, 지갑은 흔들</span><span class="px">✦ 밤 9–11시</span></button>
-    <button type="button" class="pc pc-couple" data-go="couple"><span class="pn">부부</span><strong>86</strong><span class="pk">촛불 셋이 뒹구는 토요일</span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
-    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk"><span class="pn">신혁</span><strong>74</strong><span class="pk">매력 별 뜬 토요일</span><span class="px">✦ 밤 9–11시</span></button>
+    <button type="button" class="pc pc-yeongji" data-go="yeongji">
+    <span class="pc-top"><span class="pn">영지</span><span class="psc">78점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">땔감 풍년, 지갑은 흔들</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>돈</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span><span class="pg"><i>회사</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>건강</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span></span></button>
+    <button type="button" class="pc pc-couple" data-go="couple">
+    <span class="pc-top"><span class="pn">부부</span><span class="psc">86점</span></span>
+    <span class="gr g-s lg" role="img" aria-label="S등급"><b>S</b></span>
+    <span class="pk">촛불 셋이 뒹구는 토요일</span>
+    <span class="pgs"><span class="pg"><i>둘 사이</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>영지 마음</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>신혁 마음</i><span class="gr g-ss sm" role="img" aria-label="SS등급"><b>SS</b></span></span><span class="pg"><i>같이 시간</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
+    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk">
+    <span class="pc-top"><span class="pn">신혁</span><span class="psc">74점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">매력 별 뜬 토요일</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-ss sm" role="img" aria-label="SS등급"><b>SS</b></span></span><span class="pg"><i>돈</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>회사</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>건강</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span></button>
   </div>
 </div></section>
 <section class="band flowband"><div class="in">
@@ -491,9 +555,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>78</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>78</strong><span>/ 100</span></p>
   <p class="bn">쉬면 쉴수록 점수 올라가는 날</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>84</strong><span class="meter" role="img" aria-label="부부 84점"><i style="width:84%"></i></span><span class="sn">잔가지가 배우자 자리랑 손잡아</span></li><li><span class="sl">돈</span><strong>56</strong><span class="meter" role="img" aria-label="돈 56점"><i style="width:56%"></i></span><span class="sn">9월 돈 자리랑 정면충돌. 지갑 단속</span></li><li><span class="sl">회사</span><strong>70</strong><span class="meter" role="img" aria-label="회사 70점"><i style="width:70%"></i></span><span class="sn">주말이야. 다음 주 메모 10분이면 끝</span></li><li><span class="sl">건강</span><strong>80</strong><span class="meter" role="img" aria-label="건강 80점"><i style="width:80%"></i></span><span class="sn">땔감 한 아름. 푹 자면 완충</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-s xs" role="img" aria-label="S등급"><b>S</b></span><strong>84</strong></span><span class="meter" role="img" aria-label="부부 84점"><i style="width:84%"></i></span><span class="sn">잔가지가 배우자 자리랑 손잡아</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-c xs" role="img" aria-label="C등급"><b>C</b></span><strong>56</strong></span><span class="meter" role="img" aria-label="돈 56점"><i style="width:56%"></i></span><span class="sn">9월 돈 자리랑 정면충돌. 지갑 단속</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong></span><span class="meter" role="img" aria-label="회사 70점"><i style="width:70%"></i></span><span class="sn">주말이야. 다음 주 메모 10분이면 끝</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-s xs" role="img" aria-label="S등급"><b>S</b></span><strong>80</strong></span><span class="meter" role="img" aria-label="건강 80점"><i style="width:80%"></i></span><span class="sn">땔감 한 아름. 푹 자면 완충</span></li></ul>
 </section>
 <p class="lede">영지야, 오늘 땅의 잔가지가 네 사주 세 자리(태어난 해, 배우자 자리, 태어난 시간)랑 한꺼번에 손잡아. 네가 늘 모자랐던 땔감이 한 아름 들어오는 날이야 ㅎㅎ 근데 같은 잔가지가 네 9월 &#39;돈 자리&#39;랑은 정면으로 부딪혀. 쉬는 건 최고, 쓰는 건 조심!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>충전. 낮잠·취미·배우기가 다 몸에 붙어</p></div><div class="f-care"><span>오늘의 함정</span><p>주말 쇼핑으로 지갑 흔들기, 오후 3–5시 말실수</p></div></div>
@@ -516,9 +580,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>74</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>74</strong><span>/ 100</span></p>
   <p class="bn">오전·밤은 좋고, 한낮엔 말조심</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>90</strong><span class="meter" role="img" aria-label="부부 90점"><i style="width:90%"></i></span><span class="sn">매력 별 + 배우자 자리 손잡음. 오늘 최고</span></li><li><span class="sl">돈</span><strong>62</strong><span class="meter" role="img" aria-label="돈 62점"><i style="width:62%"></i></span><span class="sn">같이 쓰는 돈이 자잘하게 새</span></li><li><span class="sl">회사</span><strong>66</strong><span class="meter" role="img" aria-label="회사 66점"><i style="width:66%"></i></span><span class="sn">주말이야. 회사 생각은 잠깐만</span></li><li><span class="sl">건강</span><strong>66</strong><span class="meter" role="img" aria-label="건강 66점"><i style="width:66%"></i></span><span class="sn">늘어지는 날 + 이번 달은 몸이 1순위</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-ss xs" role="img" aria-label="SS등급"><b>SS</b></span><strong>90</strong></span><span class="meter" role="img" aria-label="부부 90점"><i style="width:90%"></i></span><span class="sn">매력 별 + 배우자 자리 손잡음. 오늘 최고</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>62</strong></span><span class="meter" role="img" aria-label="돈 62점"><i style="width:62%"></i></span><span class="sn">같이 쓰는 돈이 자잘하게 새</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>66</strong></span><span class="meter" role="img" aria-label="회사 66점"><i style="width:66%"></i></span><span class="sn">주말이야. 회사 생각은 잠깐만</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>66</strong></span><span class="meter" role="img" aria-label="건강 66점"><i style="width:66%"></i></span><span class="sn">늘어지는 날 + 이번 달은 몸이 1순위</span></li></ul>
 </section>
 <p class="lede">신혁아, 오늘 너한테 &#39;매력 별&#39;이 떴어 ㅋㅋ 잔가지가 네 배우자 자리랑 손잡아서 영지랑 있으면 분위기가 살아. 근데 같은 잔가지가 네 &#39;태어난 해 자리&#39; 불이랑은 살짝 금이 가. 몸은 늘어지고, 낮 11시–1시랑 오후 3–5시엔 말이 삐끗해.</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>부부 사이. 매력 별 떴어, 데이트 하기 딱</p></div><div class="f-care"><span>오늘의 함정</span><p>낮 11시–1시, 오후 3–5시 말 한마디 삐끗</p></div></div>
@@ -541,7 +605,7 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘 부부의 기운</p>
-  <p class="big"><strong>86</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-s md" role="img" aria-label="S등급"><b>S</b></span><strong>86</strong><span>/ 100</span></p>
   <p class="bn">같이 쉬면 90점, 오후 3–5시에 투닥하면 70점</p>
 </section>
 <p class="lede">오늘 하늘에 너네 둘이랑 똑같은 촛불이 떴어. 촛불 셋이 모인 날이라 붙어 있으면 따뜻하고, 잔가지가 둘 다의 배우자 자리랑 손잡아서 집에서 뒹굴기만 해도 충전돼. 딱 하나, 오후 3–5시엔 둘 다 말이 앞서.</p>
@@ -567,9 +631,21 @@ footer ul { margin: 0; padding-left: 1.2em }
   <h1 class="">아침은 버티고, 점심부터 활활</h1>
   <p class="sub">땅엔 장작, 하늘엔 큰 해. 집에선 따뜻하고, 밖에선 지갑이랑 내 공을 꽉 쥐는 불금 ㅋㅋ</p>
   <div class="pcs">
-    <button type="button" class="pc pc-yeongji" data-go="yeongji"><span class="pn">영지</span><strong>74</strong><span class="pk">난로 옆 지갑 지킴이</span><span class="px">✦ 오전 11–오후 1시</span></button>
-    <button type="button" class="pc pc-couple" data-go="couple"><span class="pn">부부</span><strong>84</strong><span class="pk">서로가 난로인 불금</span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
-    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk"><span class="pn">신혁</span><strong>76</strong><span class="pk">점심부터 붙는 장작불</span><span class="px">✦ 오후 5–7시</span></button>
+    <button type="button" class="pc pc-yeongji" data-go="yeongji">
+    <span class="pc-top"><span class="pn">영지</span><span class="psc">74점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">난로 옆 지갑 지킴이</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>돈</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span><span class="pg"><i>회사</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>건강</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span></span></button>
+    <button type="button" class="pc pc-couple" data-go="couple">
+    <span class="pc-top"><span class="pn">부부</span><span class="psc">84점</span></span>
+    <span class="gr g-s lg" role="img" aria-label="S등급"><b>S</b></span>
+    <span class="pk">서로가 난로인 불금</span>
+    <span class="pgs"><span class="pg"><i>둘 사이</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>영지 마음</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>신혁 마음</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>같이 시간</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
+    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk">
+    <span class="pc-top"><span class="pn">신혁</span><span class="psc">76점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">점심부터 붙는 장작불</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>돈</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>회사</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>건강</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span></span></button>
   </div>
 </div></section>
 <section class="band flowband"><div class="in">
@@ -588,9 +664,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>74</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>74</strong><span>/ 100</span></p>
   <p class="bn">점심·저녁은 금색, 오전·오후 3시는 빨강</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>86</strong><span class="meter" role="img" aria-label="부부 86점"><i style="width:86%"></i></span><span class="sn">장작이 배우자 자리로 배달 왔어</span></li><li><span class="sl">돈</span><strong>58</strong><span class="meter" role="img" aria-label="돈 58점"><i style="width:58%"></i></span><span class="sn">돈 자리 두 곳이 해한테 붙잡힘</span></li><li><span class="sl">회사</span><strong>68</strong><span class="meter" role="img" aria-label="회사 68점"><i style="width:68%"></i></span><span class="sn">더 밝은 사람 옆이라 공이 가려지기 쉬워</span></li><li><span class="sl">건강</span><strong>74</strong><span class="meter" role="img" aria-label="건강 74점"><i style="width:74%"></i></span><span class="sn">오전에 기 빨리고 점심에 회복</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-s xs" role="img" aria-label="S등급"><b>S</b></span><strong>86</strong></span><span class="meter" role="img" aria-label="부부 86점"><i style="width:86%"></i></span><span class="sn">장작이 배우자 자리로 배달 왔어</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-c xs" role="img" aria-label="C등급"><b>C</b></span><strong>58</strong></span><span class="meter" role="img" aria-label="돈 58점"><i style="width:58%"></i></span><span class="sn">돈 자리 두 곳이 해한테 붙잡힘</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>68</strong></span><span class="meter" role="img" aria-label="회사 68점"><i style="width:68%"></i></span><span class="sn">더 밝은 사람 옆이라 공이 가려지기 쉬워</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>74</strong></span><span class="meter" role="img" aria-label="건강 74점"><i style="width:74%"></i></span><span class="sn">오전에 기 빨리고 점심에 회복</span></li></ul>
 </section>
 <p class="lede">장작이 네 &#39;배우자 자리&#39;로 와서 신혁이 옆이 그대로 난로야. 근데 하늘의 큰 해가 네 돈 자리 두 곳을 동시에 붙잡아서 지갑이 새기 쉬워 ㅠㅠ 마음은 활짝, 지갑은 꽉!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>부부 사이. 오늘 신혁이가 충전기야 ㅎㅎ</p></div><div class="f-care"><span>오늘의 함정</span><p>불금 분위기에 지갑 열기, 그리고 오후 3–5시 정면충돌</p></div></div>
@@ -613,9 +689,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>76</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>76</strong><span>/ 100</span></p>
   <p class="bn">아침 30점, 오후 5시 80점. 오후형 하루</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>84</strong><span class="meter" role="img" aria-label="부부 84점"><i style="width:84%"></i></span><span class="sn">장작이 배우자 자리로. 오늘은 네가 난로 담당</span></li><li><span class="sl">돈</span><strong>62</strong><span class="meter" role="img" aria-label="돈 62점"><i style="width:62%"></i></span><span class="sn">해가 새벽 2시 보석을 붙잡아. 기분파 지출 주의</span></li><li><span class="sl">회사</span><strong>74</strong><span class="meter" role="img" aria-label="회사 74점"><i style="width:74%"></i></span><span class="sn">몰아칠 시간이 딱 정해져 있어</span></li><li><span class="sl">건강</span><strong>70</strong><span class="meter" role="img" aria-label="건강 70점"><i style="width:70%"></i></span><span class="sn">이번 달은 몸이 1순위. 반신욕 열이틀째</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-s xs" role="img" aria-label="S등급"><b>S</b></span><strong>84</strong></span><span class="meter" role="img" aria-label="부부 84점"><i style="width:84%"></i></span><span class="sn">장작이 배우자 자리로. 오늘은 네가 난로 담당</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>62</strong></span><span class="meter" role="img" aria-label="돈 62점"><i style="width:62%"></i></span><span class="sn">해가 새벽 2시 보석을 붙잡아. 기분파 지출 주의</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>74</strong></span><span class="meter" role="img" aria-label="회사 74점"><i style="width:74%"></i></span><span class="sn">몰아칠 시간이 딱 정해져 있어</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong></span><span class="meter" role="img" aria-label="건강 70점"><i style="width:70%"></i></span><span class="sn">이번 달은 몸이 1순위. 반신욕 열이틀째</span></li></ul>
 </section>
 <p class="lede">장작이 네 &#39;태어난 해 자리&#39; 불이랑 손잡아서 큰 불이 돼. 근데 아침은 압박이 세고, 하늘의 큰 해가 네 새벽 2시 보석을 붙잡아서 공이랑 돈이 남한테 끌려가기 쉬워. 낮 11시랑 오후 5시에 몰아치면 돼!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>추진력. 낮 11시–1시, 오후 5–7시에 몰아치기</p></div><div class="f-care"><span>오늘의 함정</span><p>아침 압박, 오후 3–5시 충돌, 그리고 &#39;오늘 내가 쏜다&#39;</p></div></div>
@@ -638,7 +714,7 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘 부부의 기운</p>
-  <p class="big"><strong>84</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-s md" role="img" aria-label="S등급"><b>S</b></span><strong>84</strong><span>/ 100</span></p>
   <p class="bn">집에서 둘이면 90점, 밖에서 같이 쓰면 70점 ㅋㅋ</p>
 </section>
 <p class="lede">장작이 둘 다의 &#39;배우자 자리&#39;랑 손잡았어. 같이 있으면 충전되는 날이야. 근데 하늘의 큰 해 때문에 밖에선 둘 다 빛이 가려지고 지갑이 새. 밖에선 단단히, 집에선 따뜻하게!</p>
@@ -664,9 +740,21 @@ footer ul { margin: 0; padding-left: 1.2em }
   <h1 class="long">창고의 날 시즌 4 📦🌿 연말 창고 대방출! 서랍 깊숙한 데서 올해 묵혀 둔 게 튀어나오는 목요일 ㅋㅋ</h1>
   
   <div class="pcs">
-    <button type="button" class="pc pc-yeongji" data-go="yeongji"><span class="pn">영지</span><strong>74</strong><span class="pk">창고의 날 시즌 4</span><span class="px">✦ 오후 3–5시</span></button>
-    <button type="button" class="pc pc-couple" data-go="couple"><span class="pn">부부</span><strong>70</strong><span class="pk"></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
-    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk"><span class="pn">신혁</span><strong>64</strong><span class="pk">창고의 날 시즌 4</span><span class="px">✦ 오후 5–7시</span></button>
+    <button type="button" class="pc pc-yeongji" data-go="yeongji">
+    <span class="pc-top"><span class="pn">영지</span><span class="psc">74점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">창고의 날 시즌 4</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>돈</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>회사</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>건강</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span></button>
+    <button type="button" class="pc pc-couple" data-go="couple">
+    <span class="pc-top"><span class="pn">부부</span><span class="psc">70점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk"></span>
+    <span class="pgs"><span class="pg"><i>둘 사이</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>영지 마음</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>신혁 마음</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>같이 시간</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
+    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk">
+    <span class="pc-top"><span class="pn">신혁</span><span class="psc">64점</span></span>
+    <span class="gr g-b lg" role="img" aria-label="B등급"><b>B</b></span>
+    <span class="pk">창고의 날 시즌 4</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>돈</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>회사</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>건강</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span></span></button>
   </div>
 </div></section>
 <section class="band flowband"><div class="in">
@@ -685,9 +773,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>74</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>74</strong><span>/ 100</span></p>
   <p class="bn">정리하면 보물 나오는 날. 감에 휘둘리면 65점</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>68</strong><span class="meter" role="img" aria-label="부부 68점"><i style="width:68%"></i></span><span class="sn">잠든 자리가 흔들려서 마음도 좀 들썩. 말은 부드럽게</span></li><li><span class="sl">돈</span><strong>80</strong><span class="meter" role="img" aria-label="돈 80점"><i style="width:80%"></i></span><span class="sn">오늘의 1등. 잠든 게 깨면서 돈이 돼</span></li><li><span class="sl">회사</span><strong>72</strong><span class="meter" role="img" aria-label="회사 72점"><i style="width:72%"></i></span><span class="sn">올해 자료 정리, 잠든 프로젝트 다시 꺼내기 좋아</span></li><li><span class="sl">건강</span><strong>68</strong><span class="meter" role="img" aria-label="건강 68점"><i style="width:68%"></i></span><span class="sn">흙이 흔들리는 날이라 소화가 예민해</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>68</strong></span><span class="meter" role="img" aria-label="부부 68점"><i style="width:68%"></i></span><span class="sn">잠든 자리가 흔들려서 마음도 좀 들썩. 말은 부드럽게</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-s xs" role="img" aria-label="S등급"><b>S</b></span><strong>80</strong></span><span class="meter" role="img" aria-label="돈 80점"><i style="width:80%"></i></span><span class="sn">오늘의 1등. 잠든 게 깨면서 돈이 돼</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong></span><span class="meter" role="img" aria-label="회사 72점"><i style="width:72%"></i></span><span class="sn">올해 자료 정리, 잠든 프로젝트 다시 꺼내기 좋아</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>68</strong></span><span class="meter" role="img" aria-label="건강 68점"><i style="width:68%"></i></span><span class="sn">흙이 흔들리는 날이라 소화가 예민해</span></li></ul>
 </section>
 <p class="lede">영지야, 창고의 날 시즌 4야 📦 앞의 세 번 다 서랍에서 돈 될 게 나왔지? 오늘도 네 사주의 잠든 두 자리를 오늘 기운이 쾅쾅 두드려. 이번엔 연말이라 올해 통째로 정리하는 날이야. 그리고 오늘 땅이 네가 태어난 9월 자리랑 쇠로 손잡아서 돈이 돼. 근데 하늘의 풀 한 포기가 네 &#39;큰돈 자리&#39;를 툭 건드려. 번뜩이는 감은 오는데, 그걸로 바로 돈 넣으면 안 돼 ㅋㅋ</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>돈! 묵혀 둔 게 돈 쪽으로 튀어나와 ㅋㅋ</p></div><div class="f-care"><span>오늘의 함정</span><p>번뜩이는 감으로 바로 큰돈 넣기, 그리고 오전 9–11시 ㅠㅠ</p></div></div>
@@ -710,9 +798,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>64</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-b md" role="img" aria-label="B등급"><b>B</b></span><strong>64</strong><span>/ 100</span></p>
   <p class="bn">몸 55점, 결실 80점. 쌓은 거 꺼내기만 하면 돼</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>70</strong><span class="meter" role="img" aria-label="부부 70점"><i style="width:70%"></i></span><span class="sn">영지가 정리 모드야. 네 물건 얘기 나와도 웃어 넘기기</span></li><li><span class="sl">돈</span><strong>72</strong><span class="meter" role="img" aria-label="돈 72점"><i style="width:72%"></i></span><span class="sn">하늘의 풀이 돈으로 바뀌어. 오늘은 확인만</span></li><li><span class="sl">회사</span><strong>70</strong><span class="meter" role="img" aria-label="회사 70점"><i style="width:70%"></i></span><span class="sn">올해 쌓은 성과 정리하기 최고</span></li><li><span class="sl">건강</span><strong>56</strong><span class="meter" role="img" aria-label="건강 56점"><i style="width:56%"></i></span><span class="sn">흙 세 겹 + 이번 달 찬물. 몸이 무거워</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong></span><span class="meter" role="img" aria-label="부부 70점"><i style="width:70%"></i></span><span class="sn">영지가 정리 모드야. 네 물건 얘기 나와도 웃어 넘기기</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong></span><span class="meter" role="img" aria-label="돈 72점"><i style="width:72%"></i></span><span class="sn">하늘의 풀이 돈으로 바뀌어. 오늘은 확인만</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong></span><span class="meter" role="img" aria-label="회사 70점"><i style="width:70%"></i></span><span class="sn">올해 쌓은 성과 정리하기 최고</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-c xs" role="img" aria-label="C등급"><b>C</b></span><strong>56</strong></span><span class="meter" role="img" aria-label="건강 56점"><i style="width:56%"></i></span><span class="sn">흙 세 겹 + 이번 달 찬물. 몸이 무거워</span></li></ul>
 </section>
 <p class="lede">신혁아, 창고의 날 시즌 4야 📦 오늘 땅이 네 사주에 두 개 있는 그 흙이랑 같아. 네가 태어난 달 자리, 새벽 2시 자리. 그래서 흙이 세 겹이야 ㅠㅠ 12월 5일에도 &#39;흙 세 겹에 깔린 촛불&#39;이었지. 몸이 무겁고 처져. 근데 11월 23일에 말했듯이 그 자리엔 네가 묵묵히 쌓아 둔 보석이 있어. 오늘 그게 결실로 나와. 그리고 하늘의 풀이 네 &#39;태어난 해 자리&#39;랑 손잡고 돈이 돼. 몸은 아끼고, 쌓아 둔 거 꺼내는 날!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>묵묵히 쌓아 둔 게 결실로! 연말 성과 정리 ㅋㅋ</p></div><div class="f-care"><span>오늘의 함정</span><p>몸이 무겁고 처지는 거, 그리고 낮 11시–3시 ㅠㅠ</p></div></div>
@@ -735,7 +823,7 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘 부부의 기운</p>
-  <p class="big"><strong>70</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong><span>/ 100</span></p>
   <p class="bn">같이 웃으면서 정리하면 80점, &#39;이거 왜 안 버려&#39; 하면 60점 ㅋㅋ</p>
 </section>
 <p class="lede">창고의 날 시즌 4, 올해 마지막 창고 대방출이야 📦 영지는 잠든 자리가 깨서 정리하면 보물 나오는 날, 신혁이는 흙이 세 겹이라 몸은 무거운데 쌓아 둔 게 결실로 나오는 날. 공식은 &#39;영지가 정리하고, 신혁이는 웃으면서 버려도 된다고 하고, 밤엔 오늘 찾은 보물 자랑하기&#39;.</p>
@@ -761,9 +849,21 @@ footer ul { margin: 0; padding-left: 1.2em }
   <h1 class="long">배터리 리셋 시즌 3 🔋🌳 이번엔 충전기가 아니라 통나무가 왔어! 수요일, 몸은 아끼고 배우는 건 쭉쭉 ㅋㅋ</h1>
   
   <div class="pcs">
-    <button type="button" class="pc pc-yeongji" data-go="yeongji"><span class="pn">영지</span><strong>72</strong><span class="pk">통나무 장작</span></button>
-    <button type="button" class="pc pc-couple" data-go="couple"><span class="pn">부부</span><strong>72</strong><span class="pk"></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
-    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk"><span class="pn">신혁</span><strong>66</strong><span class="pk">배터리 리셋 시즌 3</span></button>
+    <button type="button" class="pc pc-yeongji" data-go="yeongji">
+    <span class="pc-top"><span class="pn">영지</span><span class="psc">72점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">통나무 장작</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>돈</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>회사</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>건강</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span></button>
+    <button type="button" class="pc pc-couple" data-go="couple">
+    <span class="pc-top"><span class="pn">부부</span><span class="psc">72점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk"></span>
+    <span class="pgs"><span class="pg"><i>둘 사이</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>영지 마음</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>신혁 마음</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>같이 시간</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
+    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk">
+    <span class="pc-top"><span class="pn">신혁</span><span class="psc">66점</span></span>
+    <span class="gr g-b lg" role="img" aria-label="B등급"><b>B</b></span>
+    <span class="pk">배터리 리셋 시즌 3</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>돈</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>회사</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>건강</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span></span></button>
   </div>
 </div></section>
 <section class="band flowband"><div class="in">
@@ -782,9 +882,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>72</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong><span>/ 100</span></p>
   <p class="bn">귀 60점, 머리 85점. 서운함 흘려들으면 더 올라</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>70</strong><span class="meter" role="img" aria-label="부부 70점"><i style="width:70%"></i></span><span class="sn">신혁이가 오늘 방전이야. 서운해도 오늘은 봐줘</span></li><li><span class="sl">돈</span><strong>70</strong><span class="meter" role="img" aria-label="돈 70점"><i style="width:70%"></i></span><span class="sn">성실한 돈은 그대로. 공부에 쓰는 돈은 아깝지 않아</span></li><li><span class="sl">회사</span><strong>76</strong><span class="meter" role="img" aria-label="회사 76점"><i style="width:76%"></i></span><span class="sn">오늘의 1등. 문서, 정리, 윗사람 도움</span></li><li><span class="sl">건강</span><strong>66</strong><span class="meter" role="img" aria-label="건강 66점"><i style="width:66%"></i></span><span class="sn">차가운 물 두 겹. 귀, 목, 손발 따뜻하게</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong></span><span class="meter" role="img" aria-label="부부 70점"><i style="width:70%"></i></span><span class="sn">신혁이가 오늘 방전이야. 서운해도 오늘은 봐줘</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong></span><span class="meter" role="img" aria-label="돈 70점"><i style="width:70%"></i></span><span class="sn">성실한 돈은 그대로. 공부에 쓰는 돈은 아깝지 않아</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>76</strong></span><span class="meter" role="img" aria-label="회사 76점"><i style="width:76%"></i></span><span class="sn">오늘의 1등. 문서, 정리, 윗사람 도움</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>66</strong></span><span class="meter" role="img" aria-label="건강 66점"><i style="width:66%"></i></span><span class="sn">차가운 물 두 겹. 귀, 목, 손발 따뜻하게</span></li></ul>
 </section>
 <p class="lede">영지야, 오늘 하늘에 큰 나무가 떴어 🌳 너한테 딱 하나 모자란 게 나무라고 했지? 오늘은 그게 통나무로 와. 배우는 거, 정리하는 거, 윗사람한테 도움 받는 거 다 잘돼. 근데 땅은 이번 달이랑 같은 차가운 물이라 두 겹이야. 사람들 말이 평소보다 서운하게 들려 ㅠㅠ 귀는 차갑고 머리는 맑은 날. 그리고 매력 별이 두 개! 오늘 예뻐 ㅋㅋ</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>배우기, 정리하기! 머리에 쏙쏙 들어와 ㅋㅋ</p></div><div class="f-care"><span>오늘의 함정</span><p>남의 말이 서운하게 들리는 거, 그리고 오전 9–11시 ㅠㅠ</p></div></div>
@@ -807,9 +907,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>66</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-b md" role="img" aria-label="B등급"><b>B</b></span><strong>66</strong><span>/ 100</span></p>
   <p class="bn">몸 50점, 머리 85점. 일찍 자면 내일이 편해</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>72</strong><span class="meter" role="img" aria-label="부부 72점"><i style="width:72%"></i></span><span class="sn">영지한테 기대도 되는 날. 오늘은 영지가 챙겨 줘</span></li><li><span class="sl">돈</span><strong>72</strong><span class="meter" role="img" aria-label="돈 72점"><i style="width:72%"></i></span><span class="sn">따박따박 그대로. 자기 계발에 쓰는 건 OK</span></li><li><span class="sl">회사</span><strong>74</strong><span class="meter" role="img" aria-label="회사 74점"><i style="width:74%"></i></span><span class="sn">머리가 맑아. 계획, 정리, 배우기 최고</span></li><li><span class="sl">건강</span><strong>52</strong><span class="meter" role="img" aria-label="건강 52점"><i style="width:52%"></i></span><span class="sn">이번 달 들어 제일 방전되는 날 중 하나</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong></span><span class="meter" role="img" aria-label="부부 72점"><i style="width:72%"></i></span><span class="sn">영지한테 기대도 되는 날. 오늘은 영지가 챙겨 줘</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong></span><span class="meter" role="img" aria-label="돈 72점"><i style="width:72%"></i></span><span class="sn">따박따박 그대로. 자기 계발에 쓰는 건 OK</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>74</strong></span><span class="meter" role="img" aria-label="회사 74점"><i style="width:74%"></i></span><span class="sn">머리가 맑아. 계획, 정리, 배우기 최고</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-c xs" role="img" aria-label="C등급"><b>C</b></span><strong>52</strong></span><span class="meter" role="img" aria-label="건강 52점"><i style="width:52%"></i></span><span class="sn">이번 달 들어 제일 방전되는 날 중 하나</span></li></ul>
 </section>
 <p class="lede">신혁아, 배터리 리셋 시즌 3이야 ㅠㅠ 11월 22일, 12월 4일처럼 찬물이 네 체력의 뿌리를 정면으로 쳐. 오늘은 이번 달이랑 같은 글자라 두 겹이야. 근데 이번엔 하늘에 큰 나무가 떴어. 한겨울 촛불한테 통나무 장작이야 ㅋㅋ 그리고 찬물이 네 &#39;일하는 자리&#39;, &#39;새벽 2시 자리&#39;랑은 꽉 손잡아서 머리는 엄청 맑아. 몸은 아끼고, 머리 쓰는 일은 하고, 일찍 자!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>머리 쓰는 일! 정리, 계획, 배우기 ㅋㅋ</p></div><div class="f-care"><span>오늘의 함정</span><p>체력 방전, 그리고 낮 11시–3시 ㅠㅠ</p></div></div>
@@ -832,7 +932,7 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘 부부의 기운</p>
-  <p class="big"><strong>72</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong><span>/ 100</span></p>
   <p class="bn">솔직하게 말하고 일찍 자면 80점, 짧은 답장에 서운하면 60점</p>
 </section>
 <p class="lede">배터리 리셋 시즌 3, 근데 이번엔 통나무가 왔어 🌳 오늘 땅이 이번 달이랑 같은 차가운 물이라 영지는 귀가 차갑고, 신혁이는 방전이야. 근데 하늘에 큰 나무가 떠서 둘 다 머리는 맑고 배우는 건 잘돼. 그리고 둘 다 매력 별까지 ㅋㅋ 공식은 &#39;신혁이는 방전 솔직하게, 영지는 캐묻지 말고 챙기기, 둘 다 일찍 자기&#39;.</p>
@@ -858,9 +958,21 @@ footer ul { margin: 0; padding-left: 1.2em }
   <h1 class="long">이불 속 명당 시즌 3 🛌🌧️ 근데 이번엔 하늘에서 찬비가 촛불을 톡톡 ㅠㅠ 회사는 압박, 집은 천국인 화요일 ㅋㅋ</h1>
   
   <div class="pcs">
-    <button type="button" class="pc pc-yeongji" data-go="yeongji"><span class="pn">영지</span><strong>70</strong><span class="pk">이불 속 명당 시즌 3</span><span class="px">✦ 오후 1–3시</span></button>
-    <button type="button" class="pc pc-couple" data-go="couple"><span class="pn">부부</span><strong>82</strong><span class="pk"></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
-    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk"><span class="pn">신혁</span><strong>66</strong><span class="pk">이불 속 명당 시즌 3</span><span class="px">✦ 오후 5–7시</span></button>
+    <button type="button" class="pc pc-yeongji" data-go="yeongji">
+    <span class="pc-top"><span class="pn">영지</span><span class="psc">70점</span></span>
+    <span class="gr g-a lg" role="img" aria-label="A등급"><b>A</b></span>
+    <span class="pk">이불 속 명당 시즌 3</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>돈</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>회사</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>건강</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span></span></button>
+    <button type="button" class="pc pc-couple" data-go="couple">
+    <span class="pc-top"><span class="pn">부부</span><span class="psc">82점</span></span>
+    <span class="gr g-s lg" role="img" aria-label="S등급"><b>S</b></span>
+    <span class="pk"></span>
+    <span class="pgs"><span class="pg"><i>둘 사이</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>영지 마음</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>신혁 마음</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>같이 시간</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span></span><svg class="pc-spark" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg></button>
+    <button type="button" class="pc pc-shinhyuk" data-go="shinhyuk">
+    <span class="pc-top"><span class="pn">신혁</span><span class="psc">66점</span></span>
+    <span class="gr g-b lg" role="img" aria-label="B등급"><b>B</b></span>
+    <span class="pk">이불 속 명당 시즌 3</span>
+    <span class="pgs"><span class="pg"><i>부부</i><span class="gr g-s sm" role="img" aria-label="S등급"><b>S</b></span></span><span class="pg"><i>돈</i><span class="gr g-a sm" role="img" aria-label="A등급"><b>A</b></span></span><span class="pg"><i>회사</i><span class="gr g-b sm" role="img" aria-label="B등급"><b>B</b></span></span><span class="pg"><i>건강</i><span class="gr g-c sm" role="img" aria-label="C등급"><b>C</b></span></span></span></button>
   </div>
 </div></section>
 <section class="band flowband"><div class="in">
@@ -879,9 +991,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>70</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-a md" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong><span>/ 100</span></p>
   <p class="bn">회사 60점, 집 85점. 압박이 장작 되면 더 올라가</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>80</strong><span class="meter" role="img" aria-label="부부 80점"><i style="width:80%"></i></span><span class="sn">오늘의 1등. 배우자 자리랑 같은 글자라 집이 편해</span></li><li><span class="sl">돈</span><strong>72</strong><span class="meter" role="img" aria-label="돈 72점"><i style="width:72%"></i></span><span class="sn">성실한 돈 그대로. 큰 결정은 피하기</span></li><li><span class="sl">회사</span><strong>64</strong><span class="meter" role="img" aria-label="회사 64점"><i style="width:64%"></i></span><span class="sn">압박하는 윗사람 기운. 피하지 말고 정리해서 받기</span></li><li><span class="sl">건강</span><strong>66</strong><span class="meter" role="img" aria-label="건강 66점"><i style="width:66%"></i></span><span class="sn">물이 세 겹. 춥고 몸이 무거워</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-s xs" role="img" aria-label="S등급"><b>S</b></span><strong>80</strong></span><span class="meter" role="img" aria-label="부부 80점"><i style="width:80%"></i></span><span class="sn">오늘의 1등. 배우자 자리랑 같은 글자라 집이 편해</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>72</strong></span><span class="meter" role="img" aria-label="돈 72점"><i style="width:72%"></i></span><span class="sn">성실한 돈 그대로. 큰 결정은 피하기</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>64</strong></span><span class="meter" role="img" aria-label="회사 64점"><i style="width:64%"></i></span><span class="sn">압박하는 윗사람 기운. 피하지 말고 정리해서 받기</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>66</strong></span><span class="meter" role="img" aria-label="건강 66점"><i style="width:66%"></i></span><span class="sn">물이 세 겹. 춥고 몸이 무거워</span></li></ul>
 </section>
 <p class="lede">영지야, 오늘 하늘에서 찬비가 와 ㅠㅠ 너한테 이 비는 &#39;압박하는 윗사람&#39;이야. 네 사주에 촛불이 셋인데 그 셋을 다 톡톡 쳐. &#39;이거 오늘까지 되죠?&#39; 같은 날이야. 근데 같은 물이 땅에선 네 사주의 두 자리랑 손잡고 나무가 돼. 너한테 제일 모자란 그 나무. 압박이 와도 그게 장작이 돼서 결국 네 불이 커져. 그리고 집은 천국이야. 퇴근하면 이불 속으로!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>부부 사이랑 귀인! 집이 제일 편해 ㅎㅎ</p></div><div class="f-care"><span>오늘의 함정</span><p>윗사람 압박, 갑자기 떨어지는 마감 ㅠㅠ</p></div></div>
@@ -904,9 +1016,9 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>66</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-b md" role="img" aria-label="B등급"><b>B</b></span><strong>66</strong><span>/ 100</span></p>
   <p class="bn">회사 55점, 집 85점. 버티고 칼퇴하면 70점</p>
-  <ul class="stats"><li><span class="sl">부부</span><strong>82</strong><span class="meter" role="img" aria-label="부부 82점"><i style="width:82%"></i></span><span class="sn">오늘의 1등. 영지 옆이 제일 따뜻해</span></li><li><span class="sl">돈</span><strong>70</strong><span class="meter" role="img" aria-label="돈 70점"><i style="width:70%"></i></span><span class="sn">따박따박 그대로. 오늘은 지키기만</span></li><li><span class="sl">회사</span><strong>62</strong><span class="meter" role="img" aria-label="회사 62점"><i style="width:62%"></i></span><span class="sn">압박하는 윗사람 기운. 범위 정하고 받기</span></li><li><span class="sl">건강</span><strong>56</strong><span class="meter" role="img" aria-label="건강 56점"><i style="width:56%"></i></span><span class="sn">물이 세 겹. 이번 달 들어 제일 추운 날 중 하나</span></li></ul>
+  <ul class="stats"><li><span class="sl">부부</span><span class="sv"><span class="gr g-s xs" role="img" aria-label="S등급"><b>S</b></span><strong>82</strong></span><span class="meter" role="img" aria-label="부부 82점"><i style="width:82%"></i></span><span class="sn">오늘의 1등. 영지 옆이 제일 따뜻해</span></li><li><span class="sl">돈</span><span class="sv"><span class="gr g-a xs" role="img" aria-label="A등급"><b>A</b></span><strong>70</strong></span><span class="meter" role="img" aria-label="돈 70점"><i style="width:70%"></i></span><span class="sn">따박따박 그대로. 오늘은 지키기만</span></li><li><span class="sl">회사</span><span class="sv"><span class="gr g-b xs" role="img" aria-label="B등급"><b>B</b></span><strong>62</strong></span><span class="meter" role="img" aria-label="회사 62점"><i style="width:62%"></i></span><span class="sn">압박하는 윗사람 기운. 범위 정하고 받기</span></li><li><span class="sl">건강</span><span class="sv"><span class="gr g-c xs" role="img" aria-label="C등급"><b>C</b></span><strong>56</strong></span><span class="meter" role="img" aria-label="건강 56점"><i style="width:56%"></i></span><span class="sn">물이 세 겹. 이번 달 들어 제일 추운 날 중 하나</span></li></ul>
 </section>
 <p class="lede">신혁아, 오늘 좀 추워 ㅠㅠ 11월 21일, 12월 3일에 &#39;물 기운이 세서 한겨울 촛불인 너한텐 춥고 처진다&#39;고 했지? 오늘은 거기에 하늘에서 찬비까지 와서 네 촛불을 톡톡 쳐. 회사에선 압박이 오고 몸은 무거워. 근데 귀인이 뜨고, 오늘 글자가 네 &#39;배우자 자리&#39;랑 똑같아서 집이 천국이야. 오늘 목표: 따뜻하게 버티고 칼퇴해서 이불 속으로!</p>
 <div class="flags"><div class="f-good"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 15.9 7.1 19l1.4-5.9L4 9.3l5.8-.7z"/></svg>오늘의 1등</span><p>부부 사이! 집이 천국이야 ㅎㅎ</p></div><div class="f-care"><span>오늘의 함정</span><p>몸이 춥고 처지는 거, 그리고 압박하는 윗사람 ㅠㅠ</p></div></div>
@@ -929,7 +1041,7 @@ footer ul { margin: 0; padding-left: 1.2em }
 </header>
 <section class="card balance">
   <p class="bl">오늘 부부의 기운</p>
-  <p class="big"><strong>82</strong><span>/ 100</span></p>
+  <p class="big"><span class="gr g-s md" role="img" aria-label="S등급"><b>S</b></span><strong>82</strong><span>/ 100</span></p>
   <p class="bn">회사는 춥고 집은 천국. 퇴근하면 점수 쭉 올라가 ㅎㅎ</p>
 </section>
 <p class="lede">이불 속 명당 시즌 3이야 🛌 오늘 글자가 너네 둘의 배우자 자리랑 똑같고 둘 다 귀인이 떠서 집이 천국이야. 근데 하늘에서 찬비가 와서 둘 다 회사에선 압박을 받아. 영지는 그게 장작이 되고, 신혁이는 그냥 추워 ㅠㅠ 공식은 &#39;둘 다 칼퇴, 따뜻한 국물, 이불 속에서 오늘 압박 털기&#39;. 오늘은 영지가 신혁이 담요 덮어 주는 날.</p>

@@ -31,6 +31,9 @@ const SPARK = [96, 76, 90, 70, 94, 80, 86, 72, 96, 78, 88, 74].map((len, i) => {
   const P = (r, w) => `${(r * c - w * s).toFixed(1)},${(r * s + w * c).toFixed(1)}`;
   return `M${P(12, -7.5)} L${P(len, -2.6)} A2.6 2.6 0 0 1 ${P(len, 2.6)} L${P(12, 7.5)} Z`;
 }).join(' ');
+// 등급 배지: SS ≥ 90, S ≥ 80, A ≥ 70, B ≥ 60, C ≥ 50, 그 아래 D
+const gradeOf = (n) => (n >= 90 ? 'SS' : n >= 80 ? 'S' : n >= 70 ? 'A' : n >= 60 ? 'B' : n >= 50 ? 'C' : 'D');
+const badge = (n, cls = '') => { const g = gradeOf(n); return `<span class="gr g-${g.toLowerCase()}${cls ? ' ' + cls : ''}" role="img" aria-label="${g}등급"><b>${g}</b></span>`; };
 const spark = (cls) => `<svg class="${cls}" aria-hidden="true"><use href="#spark" width="100%" height="100%"/></svg>`;
 
 // 시간 문자열 ↔ 숫자
@@ -80,7 +83,7 @@ function flow(hrsBy) {
 }
 
 function statGrid(r) {
-  return `<ul class="stats">${SCORE_LABELS.map(([k, l]) => `<li><span class="sl">${l}</span><strong>${r.scores[k]}</strong><span class="meter" role="img" aria-label="${l} ${r.scores[k]}점"><i style="width:${r.scores[k]}%"></i></span>${r.scoreNotes?.[k] ? `<span class="sn">${esc(r.scoreNotes[k])}</span>` : ''}</li>`).join('')}</ul>`;
+  return `<ul class="stats">${SCORE_LABELS.map(([k, l]) => `<li><span class="sl">${l}</span><span class="sv">${badge(r.scores[k], 'xs')}<strong>${r.scores[k]}</strong></span><span class="meter" role="img" aria-label="${l} ${r.scores[k]}점"><i style="width:${r.scores[k]}%"></i></span>${r.scoreNotes?.[k] ? `<span class="sn">${esc(r.scoreNotes[k])}</span>` : ''}</li>`).join('')}</ul>`;
 }
 
 function hourList(rows, legacy) {
@@ -120,7 +123,7 @@ function personPanel(id, r, hrs, hidden, latest, version) {
 </header>
 <section class="card balance">
   <p class="bl">오늘의 기운</p>
-  <p class="big"><strong>${r.scores.total}</strong><span>/ 100</span></p>
+  <p class="big">${badge(r.scores.total, 'md')}<strong>${r.scores.total}</strong><span>/ 100</span></p>
   ${r.scoreNotes?.total ? `<p class="bn">${esc(r.scoreNotes.total)}</p>` : ''}
   ${statGrid(r)}
 </section>
@@ -142,7 +145,7 @@ function couplePanel(c) {
 </header>
 <section class="card balance">
   <p class="bl">오늘 부부의 기운</p>
-  <p class="big"><strong>${c.score}</strong><span>/ 100</span></p>
+  <p class="big">${badge(c.score, 'md')}<strong>${c.score}</strong><span>/ 100</span></p>
   ${c.scoreNote ? `<p class="bn">${esc(c.scoreNote)}</p>` : ''}
 </section>
 <p class="lede">${esc(c.summary)}</p>
@@ -173,8 +176,15 @@ function dayView(date, i) {
   const [, m, d] = date.split('-');
   const hrsBy = Object.fromEntries(IDS.map((id) => [id, hoursOf(f, id)]));
   const title = r.title ?? r.headline, sub = r.title ? r.headline : '';
-  const card = (key, name, score, nick, extra) => `<button type="button" class="pc pc-${key}" data-go="${key}"><span class="pn">${esc(name)}</span><strong>${score}</strong><span class="pk">${esc(nick ?? '')}</span>${extra ? `<span class="px">${esc(extra)}</span>` : ''}${key === 'couple' ? spark('pc-spark') : ''}</button>`;
-  const bestOf = (id) => { const g = goodTimes(hrsBy[id], 1)[0]; return g ? `✦ ${g.time}` : ''; };
+  // 등급 카드: 큰 배지 + 아래 세부 항목 배지
+  const card = (key, name, score, nick, items) => `<button type="button" class="pc pc-${key}" data-go="${key}">
+    <span class="pc-top"><span class="pn">${esc(name)}</span><span class="psc">${score}점</span></span>
+    ${badge(score, 'lg')}
+    <span class="pk">${esc(nick ?? '')}</span>
+    <span class="pgs">${items.map(([l, v]) => `<span class="pg"><i>${esc(l)}</i>${badge(v, 'sm')}</span>`).join('')}</span>${key === 'couple' ? spark('pc-spark') : ''}</button>`;
+  const items = (x) => SCORE_LABELS.map(([k, l]) => [l, x.scores[k]]);
+  const together = Math.max(...hrsBy.yeongji.map((h, k) => Math.min(h.score, hrsBy.shinhyuk[k]?.score ?? 0)));
+  const coupleItems = [['둘 사이', r.couple.score], ['영지 마음', r.people.yeongji.scores.love], ['신혁 마음', r.people.shinhyuk.scores.love], ['같이 시간', together]];
   return `<article class="day" data-date="${date}"${i ? ' hidden' : ''}>
 <section class="hero band"><div class="in">
   <div class="orb" aria-hidden="true">${spark('rays')}<span class="o-gz">${esc(f.today.day.stem + f.today.day.branch)}</span></div>
@@ -182,9 +192,9 @@ function dayView(date, i) {
   <h1 class="${r.title ? '' : 'long'}">${esc(title)}</h1>
   ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
   <div class="pcs">
-    ${card('yeongji', '영지', r.people.yeongji.scores.total, r.people.yeongji.nickname ?? r.people.yeongji.keywords?.[0], bestOf('yeongji'))}
-    ${card('couple', '부부', r.couple.score, r.couple.nickname ?? '', '')}
-    ${card('shinhyuk', '신혁', r.people.shinhyuk.scores.total, r.people.shinhyuk.nickname ?? r.people.shinhyuk.keywords?.[0], bestOf('shinhyuk'))}
+    ${card('yeongji', '영지', r.people.yeongji.scores.total, r.people.yeongji.nickname ?? r.people.yeongji.keywords?.[0], items(r.people.yeongji))}
+    ${card('couple', '부부', r.couple.score, r.couple.nickname ?? '', coupleItems)}
+    ${card('shinhyuk', '신혁', r.people.shinhyuk.scores.total, r.people.shinhyuk.nickname ?? r.people.shinhyuk.keywords?.[0], items(r.people.shinhyuk))}
   </div>
 </div></section>
 <section class="band flowband"><div class="in">

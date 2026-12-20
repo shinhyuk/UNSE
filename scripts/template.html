@@ -1,7 +1,7 @@
 <title>영지와 신혁의 운세</title>
-<meta name="claude:search" content="김영지·전신혁 부부의 하루 운세를 매일 아침 새로 쓰는 페이지. 아이보리 바탕에 테라코타 빛살 무늬, 세리프 제목, 세 사람 점수 카드, 두 사람의 시간대별 흐름 그래프가 있고, 아래쪽 떠 있는 탭으로 영지·신혁·부부별 점수, 시간표, 할 일과 참을 일, 회사·돈·부부·건강 카드를 본다. 사주 풀이, 오늘의 운세, 차분한 에디토리얼 앱 같은 페이지.">
+<meta name="claude:search" content="김영지·전신혁 부부의 하루 운세를 매일 아침 새로 쓰는 페이지. 아이보리 바탕에 테라코타 빛살 무늬, 세리프 제목, 영지·부부·신혁의 SS·S·A·B·C·D 등급 배지 카드와 분야별 등급, 두 사람의 시간대별 흐름 그래프가 있고, 아래쪽 떠 있는 탭으로 영지·신혁·부부별 점수, 시간표, 할 일과 참을 일, 회사·돈·부부·건강 카드를 본다. 사주 풀이, 오늘의 운세, 차분한 에디토리얼 앱 같은 페이지.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* 아이보리 바탕 + 테라코타 빛살. 빛살 → 점수 카드 → 흐름 그래프 → 사람별 카드. 아래에 떠 있는 탭. 테마와 상관없이 늘 밝게. */
 :root, :root[data-theme="light"], :root[data-theme="dark"] {
@@ -57,20 +57,45 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero h1 { font-size: clamp(30px, 6vw, 48px); letter-spacing: -0.02em; line-height: 1.22; max-width: 14em }
 .hero h1.long { font-size: clamp(21px, 3.4vw, 28px); max-width: 26em; line-height: 1.4 }
 .sub { font-size: clamp(15.5px, 2vw, 17.5px); color: var(--ink2); max-width: 34em; text-wrap: balance }
-.pcs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; text-align: left }
-.pc { position: relative; overflow: hidden; border-radius: 20px; padding: 14px 15px 15px; min-height: 150px; display: flex; flex-direction: column; gap: 2px; text-align: left;
+.pcs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; text-align: left }
+.pc { position: relative; overflow: hidden; border-radius: 20px; padding: 14px 14px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
   background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s }
 .pc:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(20, 20, 19, .05), 0 14px 30px rgba(20, 20, 19, .09) }
-.pn { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: var(--ink2) }
+.pc-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px }
+.pn { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--ink) }
 .pn::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--s-yeongji); flex: none }
 .pc-shinhyuk .pn::before { background: var(--s-shinhyuk) }
-.pc strong { font: 600 clamp(36px, 6.4vw, 50px)/1.05 var(--serif); color: var(--ink); margin-top: 6px; letter-spacing: -0.02em }
-.pk { position: relative; font-size: 13.5px; line-height: 1.4; color: var(--ink2); margin-top: auto; padding-top: 8px }
-.px { font-size: 12.5px; color: var(--muted) }
+.psc { font: 600 15px/1 var(--serif); color: var(--muted) }
+.pk { position: relative; font-size: 13.5px; line-height: 1.4; color: var(--ink2); min-height: 2.8em }
+.pgs { position: relative; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-top: 12px; border-top: 1px dashed var(--line2) }
+.pg { display: flex; flex-direction: column; align-items: center; gap: 5px }
+.pg i { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap }
 .pc-couple { background: var(--clay-d); border-color: var(--clay-d); color: #fff }
-.pc-couple .pn, .pc-couple strong, .pc-couple .pk { color: #fff }
+.pc-couple .pn, .pc-couple .pk { color: #fff }
+.pc-couple .psc, .pc-couple .pg i { color: rgba(255, 255, 255, .85) }
+.pc-couple .pgs { border-top-color: rgba(255, 255, 255, .35) }
 .pc-couple .pn::before { background: #fff }
-.pc-spark { position: absolute; right: -26px; bottom: -26px; width: 104px; height: 104px; color: rgba(255, 255, 255, .16) }
+.pc-spark { position: absolute; right: -30px; top: 40px; width: 120px; height: 120px; color: rgba(255, 255, 255, .13) }
+
+/* 등급 배지: 모서리를 깎은 카드 틀 + 두꺼운 테두리 글자 */
+.gr { --w: 64px; --cut: polygon(14% 0, 86% 0, 100% 11%, 100% 89%, 86% 100%, 14% 100%, 0 89%, 0 11%); position: relative; flex: none; display: grid; place-items: center; width: var(--w); aspect-ratio: .84;
+  clip-path: var(--cut); background: var(--gf); filter: drop-shadow(0 2px 0 rgba(20, 20, 19, .18)) }
+.gr::before, .gr::after { content: ''; position: absolute; clip-path: var(--cut) }
+.gr::before { inset: calc(var(--w) * .06); background: var(--gp) }
+.gr::after { inset: calc(var(--w) * .15); background: linear-gradient(165deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), var(--gi); box-shadow: inset 0 0 0 calc(var(--w) * .025) var(--gf) }
+.gr b { position: relative; z-index: 1; font: 400 calc(var(--w) * .58)/1 'Archivo Black', 'Arial Black', sans-serif; color: var(--gl); -webkit-text-stroke: calc(var(--w) * .07) var(--gf); paint-order: stroke fill; letter-spacing: -0.04em; margin-top: calc(var(--w) * .04) }
+.g-ss b { font-size: calc(var(--w) * .42) }
+.gr.lg { --w: clamp(76px, 15vw, 104px) } .gr.md { --w: 58px } .gr.sm { --w: 34px } .gr.xs { --w: 24px }
+.gr.sm, .gr.xs { filter: none }
+.gr.xs b { -webkit-text-stroke-width: 2.4px }
+.g-ss { --gf: #4b2366; --gp: #e9d8f5; --gi: linear-gradient(135deg, #ffd1ec, #fff1a8 50%, #bfeeff); --gl: #ff5fa8 }
+.g-s { --gf: #5e5212; --gp: #ece5b0; --gi: #dcd38a; --gl: #ffdc2e }
+.g-a { --gf: #7a2e18; --gp: #f5d4c4; --gi: #ebb69c; --gl: #ff7b47 }
+.g-b { --gf: #1d3d6b; --gp: #cfe0f4; --gi: #a9c6ea; --gl: #5c9ff2 }
+.g-c { --gf: #245744; --gp: #c6e7d5; --gi: #a2d6bb; --gl: #5fd09f }
+.g-d { --gf: #474743; --gp: #e2e0d8; --gi: #c9c7be; --gl: #a8a69d }
+.big .gr { margin-right: 6px; align-self: center }
+.sv { display: flex; align-items: center; gap: 7px }
 
 /* 흐름 그래프 */
 .flowband { padding-block: 4px 8px }
@@ -247,7 +272,10 @@ footer .in { border-top: 1px solid var(--line); padding-top: 16px; display: flex
 footer ul { margin: 0; padding-left: 1.2em }
 
 @media (max-width: 640px) {
-  .pcs { gap: 7px } .pc { padding: 12px 11px 12px; min-height: 132px; border-radius: 18px } .pk { font-size: 13px } .px { display: none }
+  .pcs { grid-template-columns: minmax(0, 1fr); gap: 10px }
+  .pc { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "b t" "b k" "g g"; align-items: center; gap: 4px 14px; text-align: left; padding: 14px 16px }
+  .pc .gr.lg { grid-area: b; --w: 74px } .pc-top { grid-area: t } .pk { grid-area: k; min-height: 0 } .pgs { grid-area: g; margin-top: 8px }
+  .pc-spark { top: auto; bottom: -34px }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .card { padding: 16px; border-radius: 20px } .list { padding: 14px 14px 6px }
   .topics { grid-template-columns: minmax(0, 1fr) }
