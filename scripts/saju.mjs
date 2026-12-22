@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { occasionsOf } from './calendar.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const STEMS = '甲乙丙丁戊己庚辛壬癸';
@@ -268,6 +269,7 @@ export function dailyFacts(dateStr, people) {
     }
     facts.couple = { natalRelations: rel };
   }
+  facts.occasions = occasionsOf(dateStr);
   return facts;
 }
 

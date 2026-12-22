@@ -1,5 +1,5 @@
 <title>영지와 신혁의 운세</title>
-<meta name="claude:search" content="김영지·전신혁 부부의 하루 운세를 매일 아침 새로 쓰는 페이지. 아이보리 바탕에 테라코타 빛살 무늬, 세리프 제목, 영지·부부·신혁의 SS·S·A·B·C·D 등급 배지 카드와 분야별 등급, 두 사람의 시간대별 흐름 그래프가 있고, 아래쪽 떠 있는 탭으로 영지·신혁·부부별 점수, 시간표, 할 일과 참을 일, 회사·돈·부부·건강 카드를 본다. 사주 풀이, 오늘의 운세, 차분한 에디토리얼 앱 같은 페이지.">
+<meta name="claude:search" content="김영지·전신혁 부부의 하루 운세를 매일 아침 새로 쓰는 페이지. 아이보리 바탕에 테라코타 빛살 무늬, 세리프 제목, 영지·부부·신혁의 SS·S·A·B·C·D 등급 배지 카드와 분야별 등급, 크리스마스·새해 같은 특별한 날 표시와 날마다 바뀌는 오늘의 코너 카드, 두 사람의 시간대별 흐름 그래프가 있고, 아래쪽 떠 있는 탭으로 영지·신혁·부부별 점수, 시간표, 할 일과 참을 일, 회사·돈·부부·건강 카드를 본다. 사주 풀이, 오늘의 운세, 차분한 에디토리얼 앱 같은 페이지.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -54,6 +54,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font: 600 clamp(26px, 7.2vw, 36px)/1 'Noto Serif KR', serif; letter-spacing: .1em; padding-left: .1em; color: var(--ink) }
 @keyframes spin { to { transform: rotate(360deg) } }
 .dl { font-size: 14.5px; color: var(--muted) }
+.occ { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: -4px }
+.occ span { background: var(--clay-d); color: #fff; border-radius: 999px; padding: 4px 13px; font-size: 13.5px; font-weight: 600 }
+.special { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; background: linear-gradient(150deg, var(--clay-t), var(--card) 60%); border-color: var(--clay-l) }
+.special header { display: flex; justify-content: space-between; align-items: center }
+.sp-k { font-size: 13px; font-weight: 600; color: var(--clay-ink) }
+.special h2 { font-size: clamp(22px, 3.6vw, 28px); letter-spacing: -0.015em }
+.sp-line { font-size: 16.5px; color: var(--ink2) }
+.sp-items { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; counter-reset: sp }
+.sp-items li { counter-increment: sp; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 12px 46px; position: relative; display: flex; flex-direction: column; gap: 2px }
+.sp-items li::before { content: counter(sp); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--clay-d); color: #fff; display: grid; place-items: center; font: 600 13px/1 var(--serif) }
+.sp-items b { font-size: 15.5px; font-weight: 600 }
+.sp-items span { font-size: 14.5px; color: var(--ink2); line-height: 1.55 }
 .hero h1 { font-size: clamp(30px, 6vw, 48px); letter-spacing: -0.02em; line-height: 1.22; max-width: 14em }
 .hero h1.long { font-size: clamp(21px, 3.4vw, 28px); max-width: 26em; line-height: 1.4 }
 .sub { font-size: clamp(15.5px, 2vw, 17.5px); color: var(--ink2); max-width: 34em; text-wrap: balance }

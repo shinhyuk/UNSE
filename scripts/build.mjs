@@ -58,6 +58,24 @@ const dates = fs.readdirSync(path.join(ROOT, 'data/readings')).filter((f) => /^\
   .map((f) => f.slice(0, 10)).sort().slice(-7).reverse();
 if (!dates.length) throw new Error('data/readings 에 운세가 없습니다.');
 
+// 매일 비슷해지지 않게: 최신 글을 앞 3일 글과 비교해 같은 문장·같은 코너를 경고한다
+{
+  const all = fs.readdirSync(path.join(ROOT, 'data/readings')).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+  const norm = (t) => String(t).replace(/[\s.,!?~ㅋㅎㅠ()'"]/g, '');
+  const lines = (r) => {
+    const out = [r.title, r.special?.title, r.couple?.nickname, r.couple?.tip, ...(r.couple?.dos ?? []), ...(r.couple?.donts ?? []), ...(r.couple?.sections ?? []).flatMap((x) => [x.line, ...(x.tips ?? [])])];
+    for (const p of Object.values(r.people ?? {})) out.push(p.nickname, p.best, p.trap, p.caution, ...(p.dos ?? []), ...(p.donts ?? []), ...(p.sections ?? []).flatMap((x) => [x.line, ...(x.tips ?? [])]));
+    return out.filter(Boolean);
+  };
+  const latest = read(`data/readings/${all.at(-1)}`), prev = all.slice(-4, -1).map((f) => read(`data/readings/${f}`));
+  const seen = new Map(prev.flatMap((r) => lines(r).map((t) => [norm(t), r.date])));
+  for (const t of lines(latest)) if (seen.has(norm(t))) console.warn(`! 반복: "${t}" (${seen.get(norm(t))} 에도 있음)`);
+  if (latest.version >= 3) {
+    if (!latest.special) console.warn('! special(오늘의 코너)이 없음');
+    else if (prev.some((r) => r.special?.kind === latest.special.kind)) console.warn(`! 오늘의 코너 종류 "${latest.special.kind}" 가 최근 3일 안에 또 나옴`);
+  }
+}
+
 // 엔진이 계산한 오전 7시 ~ 밤 11시 여덟 칸
 const hoursOf = (f, id) => f.people[id].today.hours.slice(4, 12).map((h, i) => {
   const s = AX[0] + i * 2;
@@ -182,6 +200,7 @@ function dayView(date, i) {
     ${badge(score, 'lg')}
     <span class="pk">${esc(nick ?? '')}</span>
     <span class="pgs">${items.map(([l, v]) => `<span class="pg"><i>${esc(l)}</i>${badge(v, 'sm')}</span>`).join('')}</span>${key === 'couple' ? spark('pc-spark') : ''}</button>`;
+  const occ = (f.occasions?.list ?? []).filter((o) => o.kind !== 'month').map((o) => o.name);
   const items = (x) => SCORE_LABELS.map(([k, l]) => [l, x.scores[k]]);
   const together = Math.max(...hrsBy.yeongji.map((h, k) => Math.min(h.score, hrsBy.shinhyuk[k]?.score ?? 0)));
   const coupleItems = [['둘 사이', r.couple.score], ['영지 마음', r.people.yeongji.scores.love], ['신혁 마음', r.people.shinhyuk.scores.love], ['같이 시간', together]];
@@ -189,6 +208,7 @@ function dayView(date, i) {
 <section class="hero band"><div class="in">
   <div class="orb" aria-hidden="true">${spark('rays')}<span class="o-gz">${esc(f.today.day.stem + f.today.day.branch)}</span></div>
   <p class="dl">${+m}월 ${+d}일 ${esc(f.weekday)} · ${esc(f.today.day.ko)}일</p>
+  ${occ.length ? `<p class="occ">${occ.map((o) => `<span>${esc(o)}</span>`).join('')}</p>` : ''}
   <h1 class="${r.title ? '' : 'long'}">${esc(title)}</h1>
   ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
   <div class="pcs">
@@ -198,6 +218,7 @@ function dayView(date, i) {
   </div>
 </div></section>
 <section class="band flowband"><div class="in">
+  ${specialCard(r.special)}
   ${flow(hrsBy)}
   ${r.dayNote ? `<p class="note">${esc(r.dayNote)}</p>` : ''}
 </div></section>
@@ -208,6 +229,18 @@ ${couplePanel(r.couple)}
 ${whyBlock(f, hrsBy)}
 </div></section>
 </article>`;
+}
+
+// 오늘의 코너: 날마다 형식이 바뀌는 특집 카드 (크리스마스 선물, 새해 다짐, 오늘의 메뉴 등)
+function specialCard(x) {
+  if (!x) return '';
+  return `<section class="card special">
+  <header><span class="sp-k">${esc(x.label ?? '오늘의 코너')}</span>${spark('spk')}</header>
+  <h2>${esc(x.title)}</h2>
+  ${x.line ? `<p class="sp-line">${esc(x.line)}</p>` : ''}
+  ${x.body ? `<div class="tb">${paras(x.body)}</div>` : ''}
+  ${x.items?.length ? `<ol class="sp-items">${x.items.map((it) => `<li><b>${esc(it.head ?? '')}</b><span>${esc(it.text ?? '')}</span></li>`).join('')}</ol>` : ''}
+</section>`;
 }
 
 function regenBlock(id) {
