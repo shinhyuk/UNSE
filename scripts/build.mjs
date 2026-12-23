@@ -287,9 +287,11 @@ const fill = (withRegen) => template
   .replace('{{NOTES}}', profile.notes.map((n) => `<li>${esc(n)}</li>`).join(''));
 
 // 1) 아티팩트용 (다시 뽑기 기능 포함)
+// 아티팩트도 완전한 HTML 문서로 올린다 (<!doctype html> 로 시작)
 const body = fill(true);
+const docHead = '<!doctype html>\n<html lang="ko">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n';
 fs.mkdirSync(path.join(ROOT, 'site'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'site/unse.html'), body);
+fs.writeFileSync(path.join(ROOT, 'site/unse.html'), docHead + body + '</html>\n');
 
 // 2) GitHub Pages 용 (docs/index.html)
 const head = '<!doctype html>\n<html lang="ko">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="robots" content="noindex, nofollow">\n<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n';

@@ -39,8 +39,11 @@
    - 점수는 그날 근거로 새로 매긴다. 전날 글을 베끼지 않는다.
    - 다 쓰면 본문에 사주 용어·간지 한자가 없는지 확인한다.
 4. `node scripts/build.mjs` — `site/unse.html` (아티팩트용) 과 `docs/index.html` (GitHub Pages 용) 을 다시 만든다. 경고(!)가 나오면 고친다.
-5. Artifact 도구로 `site/unse.html` 을 아래 주소에 다시 게시한다 (`url` 지정, icon·capabilities 생략 → 기존 선언 sample·db·user 유지).
-   - 아티팩트: https://claude.ai/artifact/FGU9uNogwy9KcggftQx4uu
+5. `site/unse.html` 을 아티팩트에 다시 게시한다 (기존 선언 sample·db·user 는 그대로 유지된다).
+   - 아티팩트: https://claude.ai/artifact/FGU9uNogwy9KcggftQx4uu (slug `7388d4ec-3389-4c15-b860-9d7ceaabd150`)
+   - claude-artifacts 도구: `get_artifact` 로 현재 version 을 받고, `publish_files` 에 slug, base_version, `shared_live: "public"`,
+     `artifact_title: "영지와 신혁의 운세"`, files `[{as: "index.html", path: "/home/user/UNSE/site/unse.html"}]` 를 넘긴다.
+   - (예전 Artifact 도구가 있는 세션이면 그 도구로 `url` 지정해서 게시해도 된다.)
 6. `data/`, `site/`, `docs/` 변경을 커밋하고 `git push -u origin claude/relaxed-cerf-ves498`. PR 은 만들지 않는다.
    GitHub Pages 는 GitHub Actions(`.github/workflows/pages.yml`)가 푸시마다 배포한다.
 7. 푸시 2~3분 뒤 `curl -s "https://shinhyuk.github.io/UNSE/?t=$(date +%s)" | grep -o 'data-date="[0-9-]*"' | head -1` 로 오늘 날짜가 떴는지 확인한다.
