@@ -152,6 +152,7 @@ ${hourList(rows, !v2)}
 ${todo(r)}
 ${topics(r.sections)}
 ${r.caution ? `<p class="omen"><b>딱 하나만 조심</b>${esc(r.caution)}</p>` : ''}
+${latest ? `<!--ASK:${id}-->` : ''}
 </div>`;
 }
 
@@ -257,6 +258,18 @@ function regenBlock(id) {
   <div class="regen-out" hidden></div>
 </section>`;
 }
+function askBlock(id) {
+  const nm = people[id].name, c = nm.charCodeAt(nm.length - 1), ga = (c - 0xac00) % 28 ? nm + '이가' : nm + '가';
+  const ex = ['오늘 저녁 회식 가기', '퇴근 후 헬스장', '상사한테 휴가 얘기', '주식 조금 사기', '친구한테 돈 빌려주기'];
+  return `<section class="card ask" data-who="${id}" hidden>
+  <h3>이거 해도 될까?</h3>
+  <p class="fine">${esc(ga)} 오늘 하려는 일을 하나 적으면, 오늘 운세로 해도 될지 봐 줄게.</p>
+  <textarea id="ask-${id}" rows="2" maxlength="400" aria-label="${esc(ga)} 오늘 하려는 일" placeholder="예: 오늘 저녁 7시에 친구랑 술 약속"></textarea>
+  <div class="sugg">${ex.map((x) => `<button type="button" class="sg">${esc(x)}</button>`).join('')}</div>
+  <div class="regen-actions"><button type="button" class="btn ask-go">괜찮을까?</button><span class="regen-status" role="status" aria-live="polite"></span></div>
+  <div class="ask-out" hidden></div>
+</section>`;
+}
 function regenData() {
   const date = dates[0], f = dailyFacts(date, people), r = read(`data/readings/${date}.json`);
   const ctx = fs.existsSync(path.join(ROOT, 'data/context.md')) ? fs.readFileSync(path.join(ROOT, 'data/context.md'), 'utf8').slice(0, 1500) : '';
@@ -282,7 +295,7 @@ const dateNav = `<nav class="dates scroll" aria-label="날짜">${dates.map((d, i
 const fill = (withRegen) => template
   .replace('{{SPARK}}', SPARK)
   .replace('{{DATENAV}}', dateNav)
-  .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : ''))
+  .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : '').replace(/<!--ASK:(\w+)-->/g, (_, id) => withRegen ? askBlock(id) : ''))
   .replace('{{REGENDATA}}', () => withRegen ? `<script type="application/json" id="regen-data">${JSON.stringify(regenData()).replace(/</g, '\\u003c')}</script>` : '')
   .replace('{{NOTES}}', profile.notes.map((n) => `<li>${esc(n)}</li>`).join(''));
 
