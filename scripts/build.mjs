@@ -295,8 +295,8 @@ const dateNav = `<nav class="dates scroll" aria-label="날짜">${dates.map((d, i
 const fill = (withRegen) => template
   .replace('{{SPARK}}', SPARK)
   .replace('{{DATENAV}}', dateNav)
-  .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : '').replace(/<!--ASK:(\w+)-->/g, (_, id) => withRegen ? askBlock(id) : ''))
-  .replace('{{REGENDATA}}', () => withRegen ? `<script type="application/json" id="regen-data">${JSON.stringify(regenData()).replace(/</g, '\\u003c')}</script>` : '')
+  .replace('{{DAYS}}', () => dates.map(dayView).join('\n').replace(/<!--REGEN:(\w+)-->/g, (_, id) => withRegen ? regenBlock(id) : '').replace(/<!--ASK:(\w+)-->/g, (_, id) => askBlock(id)))
+  .replace('{{REGENDATA}}', () => `<script type="application/json" id="regen-data">${JSON.stringify(regenData()).replace(/</g, '\\u003c')}</script>`)
   .replace('{{NOTES}}', profile.notes.map((n) => `<li>${esc(n)}</li>`).join(''));
 
 // 1) 아티팩트용 (다시 뽑기 기능 포함)

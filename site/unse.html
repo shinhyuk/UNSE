@@ -1474,57 +1474,6 @@ footer ul { margin: 0; padding-left: 1.2em }
       if (s) boxes.forEach((b) => { b.hidden = false; b.classList.remove('readonly') });
     });
 
-    /* 이거 해도 될까? — 한 가지 일을 오늘 운세로 판정 */
-    const asks = Array.from(document.querySelectorAll('.ask'));
-    const VERD = { go: '해도 돼', soso: '조심해서', no: '오늘은 참아' };
-    function askPrompt(who, q) {
-      const p = DATA.people[who];
-      return [
-        '너는 "영지와 신혁의 운세" 페이지의 친구 같은 운세 도우미야.',
-        p.fullName + '(' + p.name + ')이(가) ' + DATA.date + ' (' + DATA.weekday + ') 에 아래 일을 해도 될지 물어봤어. 오늘 운세 데이터로 판정해 줘.',
-        '규칙: 장난스러운 반말, ㅋㅋ ㅠㅠ 자연스럽게. 사주 용어(십성, 충, 합, 형, 귀인, 일진 등) 금지, 쉬운 말로.',
-        '시간대별 점수와 이유, 분야별 점수(돈·회사·부부·건강)를 근거로 판단해. 데이터에 없는 사실은 지어내지 마.',
-        '시간이 적혀 있으면 그 시간대 운세로, 없으면 오늘 중 제일 좋은 시간대를 추천해.',
-        '재미로 보는 운세라서 돈·건강·법 관련 큰 결정은 단정하지 말고 한 번 더 생각해 보라고 덧붙여.',
-        '출력은 JSON 하나만: {"verdict":"go|soso|no","headline":"한 줄 판정(25자 이내)","best":"추천 시간대, 예: 오후 5–7시","reason":"왜 그런지 2문장","tips":["구체적인 팁 2~3개"]}',
-        '',
-        '운세 데이터:',
-        JSON.stringify({ 오늘제목: DATA.title, 총평: p.summary, 점수: p.scores,
-          시간대: p.timeline.map((t) => t.time + ' [' + TONE[t.tone] + (t.score != null ? ' ' + t.score + '점' : '') + '] ' + t.note),
-          하면좋은일: p.dos, 참을일: p.donts, 조심: p.caution }),
-        '',
-        '물어본 일:', '<<<', q, '>>>'
-      ].join('\n');
-    }
-    function renderAsk(box, r) {
-      const out = box.querySelector('.ask-out'); out.replaceChildren();
-      const v = el('div', 'verdict'); v.appendChild(el('span', 'vt ' + r.verdict, VERD[r.verdict])); v.appendChild(el('b', '', r.headline)); out.appendChild(v);
-      if (r.best) { const w = el('p', 'when'); w.appendChild(el('b', '', '추천 시간 ')); w.appendChild(document.createTextNode(r.best)); out.appendChild(w) }
-      if (r.reason) out.appendChild(el('p', '', r.reason));
-      if (r.tips.length) { const ul = el('ul'); r.tips.forEach((x) => ul.appendChild(el('li', '', x))); out.appendChild(ul) }
-      out.hidden = false;
-    }
-    asks.forEach((box) => {
-      const who = box.dataset.who, ta = box.querySelector('textarea'), btn = box.querySelector('.ask-go'), st = box.querySelector('.regen-status');
-      box.querySelectorAll('.sg').forEach((b) => b.addEventListener('click', () => { ta.value = b.textContent; ta.focus() }));
-      btn.addEventListener('click', async () => {
-        const q = ta.value.trim();
-        if (!q) { st.textContent = '하려는 일을 먼저 적어 줘 ㅋㅋ'; ta.focus(); return }
-        if (!sample) return;
-        btn.disabled = true; st.textContent = '운세 들여다보는 중… (10초쯤)';
-        try {
-          const x = await sample.json(askPrompt(who, q), { cache: false });
-          if (!x || typeof x !== 'object') throw { code: 'invalid_json' };
-          const r = { verdict: VERD[x.verdict] ? x.verdict : 'soso', headline: String(x.headline || '').slice(0, 60), best: String(x.best || '').slice(0, 40),
-            reason: String(x.reason || '').slice(0, 400), tips: (Array.isArray(x.tips) ? x.tips : []).slice(0, 3).map((t) => String(t).slice(0, 200)) };
-          renderAsk(box, r); st.textContent = '';
-        } catch (e) {
-          const code = (e && e.code) || 'error';
-          st.textContent = code === 'not_granted' ? 'Claude 사용이 허락되지 않아서 판정을 못 해 ㅠㅠ' : errText(code).replace('다시 뽑기에', '판정에');
-        } finally { btn.disabled = false }
-      });
-    });
-    window.claude.use('sample').then((s) => { if (s) asks.forEach((b) => { b.hidden = false }) });
     window.claude.use('db').then((d) => {
       db = d; if (!d) return;
       boxes.forEach((box) => {
@@ -1538,6 +1487,96 @@ footer ul { margin: 0; padding-left: 1.2em }
           const r = clean(v.result);
           if (r) { render(box, r, Number(v.updatedAt) || 0); box.hidden = false; if (!sample) box.classList.add('readonly') }
         }).catch(() => clearTimeout(timer));
+      });
+    });
+  }
+}
+</script>
+
+<script>
+/* 이거 해도 될까? — 하려는 일 하나를 오늘 운세로 판정.
+   Claude 페이지에서는 sample, GitHub 페이지에서는 배포 때 넣은 Claude API 키로 부른다. */
+{
+  const dataEl = document.getElementById('regen-data');
+  const asks = Array.from(document.querySelectorAll('.ask'));
+  if (dataEl && asks.length) {
+    const DATA = JSON.parse(dataEl.textContent);
+    const KEY = '__CLAUDE_KEY__';
+    const TONE = { good: '좋음', care: '주의', neutral: '보통' };
+    const VERD = { go: '해도 돼', soso: '조심해서', no: '오늘은 참아' };
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e };
+    let ask = null;
+    const show = () => asks.forEach((b) => { b.hidden = false });
+    if (!KEY.startsWith('__')) {
+      ask = async (prompt) => {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-api-key': KEY, 'anthropic-version': '2026-10-21',
+            'anthropic-beta': 'server-side-fallback-2026-07-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+          body: JSON.stringify({ model: 'claude-opus-5-6', max_tokens: 4000, output_config: { effort: 'low' }, fallbacks: 'default',
+            messages: [{ role: 'user', content: prompt }] })
+        });
+        if (res.status === 429) throw { code: 'rate_limited' };
+        if (!res.ok) throw { code: 'http_' + res.status };
+        const msg = await res.json();
+        if (msg.stop_reason === 'refusal') throw { code: 'refusal' };
+        const block = (msg.content || []).find((c) => c.type === 'text');
+        const m = block && block.text.match(/\{[\s\S]*\}/);
+        if (!m) throw { code: 'invalid_json' };
+        try { return JSON.parse(m[0]) } catch (e) { throw { code: 'invalid_json' } }
+      };
+      show();
+    }
+    if (window.claude && window.claude.use) window.claude.use('sample').then((s) => { if (s) { ask = (p) => s.json(p, { cache: false }); show() } });
+
+    function askPrompt(who, q) {
+      const p = DATA.people[who];
+      return [
+        '너는 "영지와 신혁의 운세" 페이지의 친구 같은 운세 도우미야.',
+        p.fullName + '(' + p.name + ')이(가) ' + DATA.date + ' (' + DATA.weekday + ') 에 아래 일을 해도 될지 물어봤어. 오늘 운세 데이터로 판정해 줘.',
+        '규칙: 장난스러운 반말, ㅋㅋ ㅠㅠ 자연스럽게. 사주 용어(십성, 충, 합, 형, 귀인, 일진 등) 금지, 쉬운 말로.',
+        '시간대별 점수와 이유, 분야별 점수(돈·회사·부부·건강)를 근거로 판단해. 데이터에 없는 사실은 지어내지 마.',
+        '시간이 적혀 있으면 그 시간대 운세로, 없으면 오늘 중 제일 좋은 시간대를 추천해.',
+        '재미로 보는 운세라서 돈·건강·법 관련 큰 결정은 단정하지 말고 한 번 더 생각해 보라고 덧붙여.',
+        '출력은 JSON 하나만, 다른 말 없이: {"verdict":"go|soso|no","headline":"한 줄 판정(25자 이내)","best":"추천 시간대, 예: 오후 5–7시","reason":"왜 그런지 2문장","tips":["구체적인 팁 2~3개"]}',
+        '',
+        '운세 데이터:',
+        JSON.stringify({ 오늘제목: DATA.title, 총평: p.summary, 점수: p.scores,
+          시간대: p.timeline.map((t) => t.time + ' [' + TONE[t.tone] + (t.score != null ? ' ' + t.score + '점' : '') + '] ' + t.note),
+          하면좋은일: p.dos, 참을일: p.donts, 조심: p.caution }),
+        '',
+        '물어본 일:', '<<<', q, '>>>'
+      ].join('\n');
+    }
+    function renderAsk(box, r) {
+      const out = box.querySelector('.ask-out'); out.replaceChildren();
+      const v = el('div', 'verdict'); v.appendChild(el('span', 'vt ' + r.verdict, VERD[r.verdict])); v.appendChild(el('b', '', r.headline)); out.appendChild(v);
+      if (r.best) { const w = el('p', 'when'); w.appendChild(el('b', '', '추천 시간')); w.appendChild(document.createTextNode(r.best)); out.appendChild(w) }
+      if (r.reason) out.appendChild(el('p', '', r.reason));
+      if (r.tips.length) { const ul = el('ul'); r.tips.forEach((x) => ul.appendChild(el('li', '', x))); out.appendChild(ul) }
+      out.hidden = false;
+    }
+    const errText = (code) => code === 'rate_limited' ? '지금 Claude가 바빠 ㅠㅠ 조금 있다가 다시 눌러 줘.'
+      : code === 'invalid_json' ? '답이 꼬였어 ㅋㅋ 한 번만 더 눌러 줘.'
+      : code === 'not_granted' ? 'Claude 사용이 허락되지 않아서 판정을 못 해 ㅠㅠ'
+      : code === 'refusal' ? '이건 판정하기 어렵대 ㅠㅠ 다르게 적어 줘.'
+      : '판정에 실패했어 ㅠㅠ (' + code + ')';
+    asks.forEach((box) => {
+      const who = box.dataset.who, ta = box.querySelector('textarea'), btn = box.querySelector('.ask-go'), st = box.querySelector('.regen-status');
+      box.querySelectorAll('.sg').forEach((b) => b.addEventListener('click', () => { ta.value = b.textContent; ta.focus() }));
+      btn.addEventListener('click', async () => {
+        const q = ta.value.trim();
+        if (!q) { st.textContent = '하려는 일을 먼저 적어 줘 ㅋㅋ'; ta.focus(); return }
+        if (!ask) return;
+        btn.disabled = true; st.textContent = '운세 들여다보는 중… (10초쯤)';
+        try {
+          const x = await ask(askPrompt(who, q));
+          if (!x || typeof x !== 'object') throw { code: 'invalid_json' };
+          renderAsk(box, { verdict: VERD[x.verdict] ? x.verdict : 'soso', headline: String(x.headline || '').slice(0, 60), best: String(x.best || '').slice(0, 40),
+            reason: String(x.reason || '').slice(0, 400), tips: (Array.isArray(x.tips) ? x.tips : []).slice(0, 3).map((t) => String(t).slice(0, 200)) });
+          st.textContent = '';
+        } catch (e) { st.textContent = errText((e && e.code) || 'error') }
+        finally { btn.disabled = false }
       });
     });
   }
